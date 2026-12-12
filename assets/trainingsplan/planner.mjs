@@ -1,5 +1,5 @@
-import { exercises } from './catalog.mjs';
-import { eligibleReplacements, generatePlan, replaceExercise } from './engine.mjs?v=20261212-2';
+import { exercises } from './catalog.mjs?v=20261212-3';
+import { eligibleReplacements, generatePlan, replaceExercise, restoreSavedPlan } from './engine.mjs?v=20261212-3';
 
 const exerciseById = new Map(exercises.map((exercise) => [exercise.id, exercise]));
 const storageKey = 'wicki-sport-trainingsplan-v1';
@@ -234,36 +234,6 @@ function openPlan(newPlan) {
   renderCalendar();
 }
 
-function restoredPlan(candidate) {
-  if (!candidate?.weeks || !Array.isArray(candidate.weeks)) return null;
-  const baseline = generatePlan(candidate.settings, exercises);
-  if (candidate.weeks.length !== baseline.weeks.length) return null;
-
-  const valid = candidate.weeks.every((week, index) => {
-    const expected = baseline.weeks[index];
-    return week?.index === expected.index && week.start === expected.start &&
-      typeof week.note === 'string' && Array.isArray(week.days) &&
-      week.days.length === expected.days.length && week.days.every((day, dayIndex) =>
-        day?.date === expected.days[dayIndex].date && day.weekday === expected.days[dayIndex].weekday &&
-        typeof day.title === 'string' && Number.isInteger(day.estimatedMinutes) && day.estimatedMinutes > 0 &&
-        Array.isArray(day.exercises) && day.exercises.length > 0 && day.exercises.every((slot) =>
-          exerciseById.get(slot?.id)?.pattern === slot?.pattern && typeof slot?.pattern === 'string' &&
-          Number.isInteger(slot.sets) && slot.sets > 0 && typeof slot.reps === 'string' &&
-          Number.isInteger(slot.restSeconds) && slot.restSeconds >= 0));
-  });
-  if (!valid) return null;
-
-  // Use current session labels while preserving the saved exercises and any swaps.
-  const weeks = candidate.weeks.map((week, weekIndex) => ({
-    ...week,
-    days: week.days.map((day, dayIndex) => ({
-      ...day,
-      title: baseline.weeks[weekIndex].days[dayIndex].title,
-    })),
-  }));
-  return { settings: baseline.settings, weeks };
-}
-
 function renderPrintPlan() {
   if (!plan) return;
   const target = element('planner-print-plan');
@@ -345,7 +315,7 @@ let savedPlan;
 try {
   const saved = localStorage.getItem(storageKey);
   forget.hidden = !saved;
-  savedPlan = saved ? restoredPlan(JSON.parse(saved)) : null;
+  savedPlan = saved ? restoreSavedPlan(JSON.parse(saved), exercises) : null;
 } catch {
   // Storage can be unavailable or contain an incompatible plan.
 }

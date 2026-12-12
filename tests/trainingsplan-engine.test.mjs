@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { exercises as realCatalog } from '../assets/trainingsplan/catalog.mjs';
-import { eligibleReplacements, generatePlan, replaceExercise } from '../assets/trainingsplan/engine.mjs';
+import { eligibleReplacements, generatePlan, replaceExercise, restoreSavedPlan } from '../assets/trainingsplan/engine.mjs';
 
 const patterns = [
   'knee', 'hip', 'horizontalPush', 'verticalPush', 'horizontalPull',
@@ -199,4 +199,31 @@ test('bodyweight push and pull workouts leave a catalog variant available for su
       assert.ok(day.estimatedMinutes <= settings.minutes);
     }
   }
+});
+
+test('the kneeling pike push-up is absent from the public catalog', () => {
+  assert.ok(!realCatalog.some(({ id }) => id === 'bodyweight-kneeling-pike-push-up'));
+});
+
+test('restoring a saved plan drops the retired exercise and keeps the other entries', () => {
+  const retired = exercise('bodyweight-kneeling-pike-push-up', 'verticalPush', 'bodyweight');
+  const currentCatalog = realCatalog.filter(({ id }) => id !== retired.id);
+  const legacyCatalog = [...currentCatalog, retired];
+  const settings = { ...base, split: 'three', days: [1, 3, 5], weeks: 1, minutes: 45 };
+  const stored = generatePlan(settings, legacyCatalog);
+  const [push, ...otherDays] = stored.weeks[0].days;
+  assert.ok(push.exercises.some(({ id }) => id === retired.id));
+  const swapped = push.exercises.find((slot) => slot.id !== retired.id &&
+    eligibleReplacements(slot, push, settings, legacyCatalog).length > 0);
+  assert.ok(swapped);
+  const [alternative] = eligibleReplacements(swapped, push, settings, legacyCatalog);
+  const edited = replaceExercise(swapped, alternative, push, settings, legacyCatalog);
+  stored.weeks[0].days[0] = { ...edited, title: 'Drücken' };
+
+  const restored = restoreSavedPlan(stored, currentCatalog);
+  const [restoredPush, ...restoredOtherDays] = restored.weeks[0].days;
+  assert.equal(restoredPush.title, 'Push');
+  assert.deepEqual(restoredPush.exercises, edited.exercises.filter(({ id }) => id !== retired.id));
+  assert.ok(restoredPush.estimatedMinutes < edited.estimatedMinutes);
+  assert.deepEqual(restoredOtherDays, otherDays);
 });

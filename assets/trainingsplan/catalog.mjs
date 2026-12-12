@@ -85,15 +85,6 @@ export const exercises = [
     youtubeId: null,
   },
   {
-    id: 'bodyweight-kneeling-pike-push-up',
-    title: 'Pike-Liegestütz auf den Knien',
-    pattern: 'verticalPush',
-    equipment: ['bodyweight'],
-    level: 'beginner',
-    instructions: 'Stütz dich auf Hände und Knie und halte die Hüfte hoch. Beug die Ellbogen, bis sich der Kopf dem Boden nähert. Drück dich hoch, bevor der Kopf den Boden berührt.',
-    youtubeId: null,
-  },
-  {
     id: 'bodyweight-pike-push-up',
     title: 'Pike-Liegestütz',
     pattern: 'verticalPush',

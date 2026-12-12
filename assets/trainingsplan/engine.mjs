@@ -281,6 +281,49 @@ export function generatePlan(settings, exercises) {
   };
 }
 
+function restoreWorkout(day, expected, settings, index) {
+  if (day?.date !== expected.date || day.weekday !== expected.weekday ||
+      typeof day.title !== 'string' || !Number.isInteger(day.estimatedMinutes) ||
+      day.estimatedMinutes <= 0 || !Array.isArray(day.exercises) || day.exercises.length === 0) return null;
+
+  const valid = day.exercises.every((slot) => {
+    if (typeof slot?.id !== 'string' || !slot.id || !PATTERNS.includes(slot.pattern)) return false;
+    const exercise = index.get(slot.id);
+    return (!exercise || exercise.pattern === slot.pattern) && Number.isInteger(slot.sets) &&
+      slot.sets > 0 && typeof slot.reps === 'string' &&
+      Number.isInteger(slot.restSeconds) && slot.restSeconds >= 0;
+  });
+  if (!valid) return null;
+
+  const remaining = day.exercises.filter(({ id }) => index.has(id));
+  if (remaining.length === 0) return expected;
+  const estimatedMinutes = remaining.length === day.exercises.length
+    ? day.estimatedMinutes
+    : Math.ceil(workoutSeconds(remaining, index, settings) / 60);
+  return { ...day, title: expected.title, exercises: remaining, estimatedMinutes };
+}
+
+export function restoreSavedPlan(candidate, exercises) {
+  if (!Array.isArray(candidate?.weeks)) return null;
+  const baseline = generatePlan(candidate.settings, exercises);
+  if (candidate.weeks.length !== baseline.weeks.length) return null;
+
+  const index = catalogIndex(exercises);
+  const weeks = [];
+  for (const [weekIndex, week] of candidate.weeks.entries()) {
+    const expected = baseline.weeks[weekIndex];
+    if (week?.index !== expected.index || week.start !== expected.start ||
+        typeof week.note !== 'string' || !Array.isArray(week.days) ||
+        week.days.length !== expected.days.length) return null;
+
+    const days = week.days.map((day, dayIndex) =>
+      restoreWorkout(day, expected.days[dayIndex], baseline.settings, index));
+    if (days.includes(null)) return null;
+    weeks.push({ ...week, days });
+  }
+  return { settings: baseline.settings, weeks };
+}
+
 function updatedWorkout(slot, candidate, day, settings, index) {
   for (let sets = slot.sets; sets >= 1; sets -= 1) {
     const nextSlot = toSlot(candidate, sets, settings);
