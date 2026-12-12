@@ -23,7 +23,7 @@ test('The generated training planner is discoverable and loads its own assets', 
   const planner = read('trainingsplan/index.html');
   assert.match(planner, /rel="canonical" href="https:\/\/wickisport\.ch\/trainingsplan\/"/);
   assert.match(planner, /rel="stylesheet" href="\/assets\/trainingsplan\/planner\.css"/);
-  assert.match(planner, /type="module" src="\/assets\/trainingsplan\/planner\.mjs"/);
+  assert.match(planner, /type="module" src="\/assets\/trainingsplan\/planner\.mjs(?:\?[^"]+)?"/);
   assert.equal(Array.from(planner.matchAll(/<h1\b/g)).length, 1);
   assert.match(planner, /href="\/trainingsplan\/" aria-current="page"/);
   assert.match(read('sitemap.xml'), /<loc>https:\/\/wickisport\.ch\/trainingsplan\/<\/loc>/);

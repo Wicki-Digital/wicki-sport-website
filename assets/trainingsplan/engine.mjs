@@ -14,17 +14,17 @@ const PATTERNS = ['knee', 'hip', ...PUSH, 'horizontalPull', 'verticalPull', ...A
 
 const fullBody = [
   {
-    title: 'Ganzkörper A',
+    title: 'Full Body A',
     required: [['knee'], PUSH, PULL, ['hip']],
     optional: ['core', 'verticalPush', 'verticalPull', 'calves', 'knee'],
   },
   {
-    title: 'Ganzkörper B',
+    title: 'Full Body B',
     required: [['hip'], PULL, PUSH, ['knee']],
     optional: ['core', 'calves', 'verticalPull', 'verticalPush', 'hip'],
   },
   {
-    title: 'Ganzkörper C',
+    title: 'Full Body C',
     required: [['knee'], PUSH, PULL, ['hip']],
     optional: ['core', 'delts', 'verticalPush', 'verticalPull', 'calves'],
   },
@@ -32,17 +32,17 @@ const fullBody = [
 
 const threeDays = [
   {
-    title: 'Drücken',
+    title: 'Push',
     required: [PUSH, ['verticalPush', 'delts', 'triceps']],
     optional: ['delts', 'triceps', 'horizontalPush', 'verticalPush', 'core', 'horizontalPush'],
   },
   {
-    title: 'Ziehen',
+    title: 'Pull',
     required: [PULL],
     optional: ['verticalPull', 'horizontalPull', 'delts', 'biceps', 'horizontalPull', 'core'],
   },
   {
-    title: 'Beine und Rumpf',
+    title: 'Legs',
     required: [['knee'], ['hip']],
     optional: ['calves', 'core', 'knee', 'hip', 'calves'],
   },
@@ -50,17 +50,17 @@ const threeDays = [
 
 const upperLower = [
   {
-    title: 'Oberkörper A',
+    title: 'Upper Body A',
     required: [PUSH, PULL],
     optional: ['verticalPush', 'verticalPull', 'horizontalPull', 'delts', 'triceps', 'biceps'],
   },
   {
-    title: 'Unterkörper A',
+    title: 'Lower Body A',
     required: [['knee'], ['hip']],
     optional: ['calves', 'core', 'knee', 'hip', 'calves'],
   },
   {
-    title: 'Oberkörper B',
+    title: 'Upper Body B',
     required: [
       ['verticalPush', 'horizontalPush'],
       ['verticalPull', 'horizontalPull', 'delts', 'biceps'],
@@ -68,7 +68,7 @@ const upperLower = [
     optional: ['horizontalPush', 'horizontalPull', 'delts', 'biceps', 'triceps', 'verticalPush'],
   },
   {
-    title: 'Unterkörper B',
+    title: 'Lower Body B',
     required: [['hip'], ['knee']],
     optional: ['core', 'calves', 'hip', 'knee', 'core'],
   },

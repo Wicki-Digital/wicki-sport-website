@@ -28,7 +28,7 @@ const pages = [
   {
     key: 'trainingsplan', path: '/trainingsplan/', title: 'Trainingsplan erstellen | Wicki Sport',
     description: 'Erstelle einen Krafttrainingsplan passend zu deinem Ziel, deinem Trainingsstand, deiner verfügbaren Zeit und deinem Equipment.',
-    stylesheet: '/assets/trainingsplan/planner.css', module: '/assets/trainingsplan/planner.mjs'
+    stylesheet: '/assets/trainingsplan/planner.css', module: '/assets/trainingsplan/planner.mjs?v=20261212-2'
   },
   { key: 'wissen', path: '/wissen/', title: 'Wissen zu Training, Ernährung & Regeneration | Wicki Sport', heading: 'VERSTEHEN,<br><em>WAS DU TUST.</em>', intro: 'Entdecke meine Themen und die weiterführenden Beiträge auf Instagram.', description: 'Themen rund um Muskelaufbau, Ernährung und Regeneration. Entdecke die Wissensbeiträge von Matthias Wicki auf Instagram.' },
   { key: 'impressum', path: '/impressum/', title: 'Impressum | Wicki Sport', heading: 'IMPRESSUM', description: 'Anbieterangaben und Kontakt zu Matthias Wicki, Wicki Sport, Bodenacker 24, 5619 Uezwil, Schweiz.' },

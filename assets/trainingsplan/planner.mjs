@@ -1,5 +1,5 @@
 import { exercises } from './catalog.mjs';
-import { eligibleReplacements, generatePlan, replaceExercise } from './engine.mjs';
+import { eligibleReplacements, generatePlan, replaceExercise } from './engine.mjs?v=20261212-2';
 
 const exerciseById = new Map(exercises.map((exercise) => [exercise.id, exercise]));
 const storageKey = 'wicki-sport-trainingsplan-v1';
@@ -177,7 +177,9 @@ function renderDay(openIndex) {
   const date = shiftDate(week.start, selectedDay - 1);
   const day = week.days.find((item) => item.weekday === selectedDay);
   element('planner-day-label').textContent = fullDate.format(date);
-  element('planner-day-title').textContent = day?.title ?? 'Trainingsfrei';
+  const title = element('planner-day-title');
+  title.textContent = day?.title ?? 'Trainingsfrei';
+  title.lang = day ? 'en' : 'de-CH';
   element('planner-day-time').textContent = day ? `Ca. ${day.estimatedMinutes} Min. inkl. Aufwärmen` : '';
   const container = element('planner-exercises');
   container.replaceChildren();
@@ -249,7 +251,17 @@ function restoredPlan(candidate) {
           Number.isInteger(slot.sets) && slot.sets > 0 && typeof slot.reps === 'string' &&
           Number.isInteger(slot.restSeconds) && slot.restSeconds >= 0));
   });
-  return valid ? { settings: baseline.settings, weeks: candidate.weeks } : null;
+  if (!valid) return null;
+
+  // Use current session labels while preserving the saved exercises and any swaps.
+  const weeks = candidate.weeks.map((week, weekIndex) => ({
+    ...week,
+    days: week.days.map((day, dayIndex) => ({
+      ...day,
+      title: baseline.weeks[weekIndex].days[dayIndex].title,
+    })),
+  }));
+  return { settings: baseline.settings, weeks };
 }
 
 function renderPrintPlan() {
@@ -262,7 +274,11 @@ function renderPrintPlan() {
       node('p', { text: week.note }));
     for (const day of week.days) {
       const section = node('section', { className: 'planner-print-day' });
-      section.append(node('h3', { text: `${fullDate.format(new Date(day.date))} · ${day.title}` }),
+      const sessionTitle = node('span', { text: day.title });
+      sessionTitle.lang = 'en';
+      const dayHeading = node('h3', { text: `${fullDate.format(new Date(day.date))} · ` });
+      dayHeading.append(sessionTitle);
+      section.append(dayHeading,
         node('p', { text: `Ca. ${day.estimatedMinutes} Min. inkl. Aufwärmen` }));
       const list = node('ul');
       for (const slot of day.exercises) {

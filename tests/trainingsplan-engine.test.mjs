@@ -39,6 +39,20 @@ test('retains the selected weekdays and advances dates across the year', () => {
   ]);
 });
 
+test('training sessions use English titles for every split', () => {
+  const schedules = [
+    ['full', [1, 3, 5], ['Full Body A', 'Full Body B', 'Full Body C']],
+    ['three', [1, 3, 5], ['Push', 'Pull', 'Legs']],
+    ['four', [1, 2, 4, 6], ['Upper Body A', 'Lower Body A', 'Upper Body B', 'Lower Body B']],
+  ];
+  for (const [split, days, expectedTitles] of schedules) {
+    const { weeks } = generatePlan({ ...base, split, days }, catalog);
+    for (const week of weeks) {
+      assert.deepEqual(week.days.map(({ title }) => title), expectedTitles);
+    }
+  }
+});
+
 test('four-week progression keeps exercises stable and provides distinct weekly guidance', () => {
   const { weeks } = generatePlan(base, catalog);
   const firstWeek = weeks[0].days.map(({ exercises }) => exercises.map(({ id }) => id));
