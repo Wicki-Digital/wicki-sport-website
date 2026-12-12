@@ -17,13 +17,19 @@ const categories = [
 const navigation = [
   ['start', '/', 'Startseite'], ['philosophie', '/philosophie/', 'Philosophie'],
   ['ueber-mich', '/ueber-mich/', 'Über mich'], ['coaching', '/coaching/', 'Coaching'],
-  ['wissen', '/wissen/', 'Wissen'], ['rezepte', '/rezepte/', 'Rezepte']
+  ['trainingsplan', '/trainingsplan/', 'Trainingsplan'], ['wissen', '/wissen/', 'Wissen'],
+  ['rezepte', '/rezepte/', 'Rezepte']
 ];
 const pages = [
   { key: 'start', path: '/', title: 'Wicki Sport | Training, Ernährung & Lifestyle Schweiz', description: 'Persönliches Coaching mit Matthias Wicki: Training, Ernährung und Gewohnheiten, die in deinen Alltag passen. Entdecke Wicki Sport.' },
   { key: 'philosophie', path: '/philosophie/', title: 'Meine Philosophie | Wicki Sport', heading: 'LANGFRISTIG DENKEN.<br><em>KONSEQUENT HANDELN.</em>', intro: 'Training, Ernährung und Lifestyle gehören zusammen. Ein guter Plan berücksichtigt alle drei.', description: 'Die Philosophie von Wicki Sport: individuelles Training, alltagstaugliche Ernährung und Routinen für langfristige Entwicklung.' },
   { key: 'ueber-mich', path: '/ueber-mich/', title: 'Über Matthias Wicki | Wicki Sport', heading: 'TRAINING GEHÖRT<br><em>ZU MEINEM LEBEN.</em>', intro: 'Lerne den Menschen hinter Wicki Sport und meinen Blick auf Training und Alltag kennen.', description: 'Matthias Wicki stellt sich vor: 16 Jahre Trainingserfahrung, Alltag als Polizist und der persönliche Ansatz hinter Wicki Sport.' },
   { key: 'coaching', path: '/coaching/', title: 'Coaching für Training, Ernährung & Lifestyle | Wicki Sport', heading: 'DEIN ZIEL.<br><em>GEMEINSAM PLANEN.</em>', intro: 'Persönliche Begleitung beginnt mit deiner Ausgangslage, deinen Möglichkeiten und deinem Alltag.', description: 'Individuelle Trainingsplanung, Ernährungsstruktur und Lifestylecoaching mit Matthias Wicki. Finde das passende Angebot und nimm Kontakt auf.' },
+  {
+    key: 'trainingsplan', path: '/trainingsplan/', title: 'Trainingsplan erstellen | Wicki Sport',
+    description: 'Erstelle einen Krafttrainingsplan passend zu deinem Ziel, deinem Trainingsstand, deiner verfügbaren Zeit und deinem Equipment.',
+    stylesheet: '/assets/trainingsplan/planner.css', module: '/assets/trainingsplan/planner.mjs'
+  },
   { key: 'wissen', path: '/wissen/', title: 'Wissen zu Training, Ernährung & Regeneration | Wicki Sport', heading: 'VERSTEHEN,<br><em>WAS DU TUST.</em>', intro: 'Entdecke meine Themen und die weiterführenden Beiträge auf Instagram.', description: 'Themen rund um Muskelaufbau, Ernährung und Regeneration. Entdecke die Wissensbeiträge von Matthias Wicki auf Instagram.' },
   { key: 'impressum', path: '/impressum/', title: 'Impressum | Wicki Sport', heading: 'IMPRESSUM', description: 'Anbieterangaben und Kontakt zu Matthias Wicki, Wicki Sport, Bodenacker 24, 5619 Uezwil, Schweiz.' },
   { key: 'datenschutz', path: '/datenschutz/', title: 'Datenschutz | Wicki Sport', heading: 'DATENSCHUTZ', description: 'Informationen zur Bearbeitung von Personendaten auf wickisport.ch und Kontakt zum Verantwortlichen Matthias Wicki.' }
@@ -46,7 +52,9 @@ function render(page, main, schema = null) {
     IMAGE_ALT: escape(page.imageAlt || 'Matthias Wicki bei einer Bodybuilding-Pose auf der Bühne'),
     PAGE_KEY: page.key, NAVIGATION: links.join(''), FOOTER_NAVIGATION: links.join(''),
     MAIN: main.replace('{{CATEGORY_CARDS}}', categoryCards()),
-    STRUCTURED_DATA: schema ? `<script type="application/ld+json">${json(schema)}</script>` : ''
+    PAGE_ASSETS: (page.stylesheet ? `\n  <link rel="stylesheet" href="${escape(page.stylesheet)}">` : '')
+      + (page.module ? `\n  <script type="module" src="${escape(page.module)}"></script>` : ''),
+    STRUCTURED_DATA: schema ? `\n  <script type="application/ld+json">${json(schema)}</script>` : ''
   };
   const result = template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`Unbekannter Platzhalter: ${key}`);
@@ -184,7 +192,7 @@ const generatedManifest = resolve(root, 'scripts/generated-files.json');
 const previous = existsSync(generatedManifest) ? JSON.parse(readFileSync(generatedManifest, 'utf8')) : [];
 for (const path of previous) {
   // Only remove tracked generator output, never source files or arbitrary paths.
-  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || /^(?:philosophie|ueber-mich|coaching|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
+  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || path === 'trainingsplan/index.html' || /^(?:philosophie|ueber-mich|coaching|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
   if (!output.has(path) && existsSync(resolve(root, path))) unlinkSync(resolve(root, path));
 }
 for (const [path, text] of output) {

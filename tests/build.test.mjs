@@ -7,6 +7,34 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+test('The generated training planner is discoverable and loads its own assets', t => {
+  const root = mkdtempSync(resolve(tmpdir(), 'wicki-trainingsplan-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  cpSync(project, root, { recursive: true, filter: path => !path.split('/').includes('.git') });
+  const read = path => readFileSync(resolve(root, path), 'utf8');
+  const build = () => spawnSync(process.execPath, ['scripts/build.mjs'], { cwd: root, encoding: 'utf8' });
+
+  const firstBuild = build();
+  assert.equal(firstBuild.status, 0, firstBuild.stderr);
+  assert.ok(existsSync(resolve(root, 'trainingsplan/index.html')), 'The training planner route was not generated.');
+  const subsequentBuild = build();
+  assert.equal(subsequentBuild.status, 0, subsequentBuild.stderr);
+
+  const planner = read('trainingsplan/index.html');
+  assert.match(planner, /rel="canonical" href="https:\/\/wickisport\.ch\/trainingsplan\/"/);
+  assert.match(planner, /rel="stylesheet" href="\/assets\/trainingsplan\/planner\.css"/);
+  assert.match(planner, /type="module" src="\/assets\/trainingsplan\/planner\.mjs"/);
+  assert.equal(Array.from(planner.matchAll(/<h1\b/g)).length, 1);
+  assert.match(planner, /href="\/trainingsplan\/" aria-current="page"/);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/wickisport\.ch\/trainingsplan\/<\/loc>/);
+
+  const home = read('index.html');
+  assert.match(home, /id="main-nav"[^>]*>[^\n]*href="\/trainingsplan\/"/);
+  assert.match(home, /class="footer-nav"[^>]*>[^\n]*href="\/trainingsplan\/"/);
+  assert.doesNotMatch(home, /\/assets\/trainingsplan\//);
+  assert.match(read('coaching/index.html'), /<main[\s\S]*href="\/trainingsplan\/"[\s\S]*<\/main>/);
+});
+
 test('Recipe lifecycle: draft, publish, multiple categories, safe text, nutrition, unpublish', () => {
   const temporary = mkdtempSync(resolve(tmpdir(), 'wicki-recipes-'));
   const root = resolve(temporary, 'site');

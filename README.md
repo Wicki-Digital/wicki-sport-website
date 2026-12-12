@@ -11,6 +11,7 @@ Domain und E-Mail: Infomaniak. Website: GitHub Pages.
 | Philosophie | `/philosophie/` |
 | Über mich | `/ueber-mich/` |
 | Coaching und Kontakt | `/coaching/` und `/coaching/#kontakt` |
+| Trainingsplaner | `/trainingsplan/` |
 | Wissen | `/wissen/` |
 | Alle Rezepte | `/rezepte/` |
 | Low Carb | `/rezepte/low-carb/` |
@@ -31,6 +32,12 @@ Die Rezeptkategorien sind vorbereitet. Zu Beginn sind noch keine Rezepte veröff
 - Die erzeugten `index.html`-Dateien nicht direkt bearbeiten: Der nächste Build würde solche Änderungen überschreiben.
 
 Keine npm-Pakete oder neue Hostingdienste sind erforderlich. Die fertigen HTML-Dateien werden im Repository gespeichert und vom bestehenden GitHub-Pages-Deployment ausgeliefert. `CNAME` und die Domain bleiben erhalten. Der Generator wird vor dem Commit lokal oder in Codex ausgeführt, nicht automatisch durch GitHub Pages.
+
+## Übungsvideos im Trainingsplaner ergänzen
+
+Die Übungen und ihre kurzen Anleitungen stehen in `assets/trainingsplan/catalog.mjs`. Hinterlege bei der passenden Übung die elfstellige Video-ID als `youtubeId`, sobald der eigene YouTube-Clip öffentlich oder nicht gelistet ist und Einbettung erlaubt. Die Übungs-ID `id` bleibt dabei gleich. So finden auch lokal gespeicherte Pläne das neue Video.
+
+Nach der Veröffentlichung der Website öffnest du die Übung in einem generierten Plan und prüfst die Wiedergabe ausgeloggt. Der Trainingsplaner lädt den Player erst auf Klick. Der Link «Auf YouTube ansehen» bleibt dabei verfügbar.
 
 ## Ein Rezept ergänzen – Schritt für Schritt
 

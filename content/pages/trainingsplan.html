@@ -1,0 +1,127 @@
+<section class="planner-hero" aria-labelledby="planer-titel">
+  <div class="planner-wrap planner-hero-content">
+    <h1 id="planer-titel">DEIN<br><em>TRAININGSPLAN.</em></h1>
+    <p>Erstelle deinen persönlichen Wochenplan. Kostenlos und ohne Anmeldung.</p>
+  </div>
+</section>
+
+<div class="planner-wrap planner-workspace">
+  <noscript><p>Aktiviere JavaScript im Browser, um deinen Trainingsplan zu erstellen.</p></noscript>
+  <div class="planner-layout">
+    <form class="planner-panel planner-form" id="planner-form" aria-labelledby="planer-einstellungen">
+      <div class="planner-panel-heading">
+        <h2 id="planer-einstellungen">TRAINING EINSTELLEN</h2>
+        <p>Wähle, was zu deinem Alltag passt.</p>
+      </div>
+
+      <fieldset class="planner-group">
+        <legend>Trainingssystem</legend>
+        <div class="planner-segments planner-splits">
+          <label><input type="radio" name="split" value="full"><span>Ganzkörper</span></label>
+          <label><input type="radio" name="split" value="three" checked><span>3er-Split</span></label>
+          <label><input type="radio" name="split" value="four"><span>4er-Split</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="planner-group" aria-describedby="planner-days-help">
+        <legend>Deine Trainingstage</legend>
+        <div class="planner-segments planner-weekdays">
+          <label><input type="checkbox" name="days" value="1" aria-label="Montag" checked><span>Mo</span></label>
+          <label><input type="checkbox" name="days" value="2" aria-label="Dienstag"><span>Di</span></label>
+          <label><input type="checkbox" name="days" value="3" aria-label="Mittwoch" checked><span>Mi</span></label>
+          <label><input type="checkbox" name="days" value="4" aria-label="Donnerstag"><span>Do</span></label>
+          <label><input type="checkbox" name="days" value="5" aria-label="Freitag" checked><span>Fr</span></label>
+          <label><input type="checkbox" name="days" value="6" aria-label="Samstag"><span>Sa</span></label>
+          <label><input type="checkbox" name="days" value="7" aria-label="Sonntag"><span>So</span></label>
+        </div>
+        <p id="planner-days-help" class="planner-help">Ein 3er-Split braucht drei Trainingstage pro Woche.</p>
+      </fieldset>
+
+      <div class="planner-fields">
+        <label>Ziel
+          <select name="goal">
+            <option value="muscle">Muskelaufbau</option>
+            <option value="strength">Kraft steigern</option>
+            <option value="fitness">Allgemeine Fitness</option>
+          </select>
+        </label>
+        <label>Erfahrung
+          <select name="level">
+            <option value="beginner">Einstieg</option>
+            <option value="experienced">Fortgeschritten</option>
+          </select>
+        </label>
+        <label>Ausrüstung
+          <select name="equipment">
+            <option value="gym">Fitnessstudio</option>
+            <option value="dumbbells">Kurzhanteln</option>
+            <option value="band">Widerstandsband</option>
+            <option value="bodyweight">Ohne Geräte</option>
+          </select>
+        </label>
+        <label>Zeit pro Training
+          <select name="minutes">
+            <option value="25">25 Minuten</option>
+            <option value="35">35 Minuten</option>
+            <option value="45" selected>45 Minuten</option>
+            <option value="60">60 Minuten</option>
+          </select>
+        </label>
+        <label>Planstart
+          <input type="date" name="start" aria-describedby="planner-start-help" step="7" min="2000-01-03" max="2099-12-28" required>
+          <span class="planner-help" id="planner-start-help">Wähle den Montag deiner Startwoche.</span>
+        </label>
+        <label>Zeitraum
+          <select name="weeks">
+            <option value="1">1 Woche</option>
+            <option value="4">4 Wochen</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="planner-error" id="planner-error" role="alert" hidden></p>
+      <button type="submit" class="button planner-submit" disabled>Trainingsplan erstellen</button>
+    </form>
+
+    <section class="planner-panel planner-result" id="planner-result" aria-labelledby="planner-title">
+      <div class="planner-panel-heading">
+        <h2 id="planner-title" tabindex="-1">DEIN WOCHENPLAN</h2>
+        <p id="planner-overview">Erstelle einen Plan, um deine Einheiten und Übungen zu sehen.</p>
+      </div>
+      <div id="planner-empty" class="planner-empty" aria-hidden="true">
+        <div class="planner-empty-days">
+          <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+        </div>
+        <div class="planner-empty-row"><span></span><span></span></div>
+        <div class="planner-empty-row"><span></span><span></span></div>
+      </div>
+
+      <div id="planner-calendar" hidden>
+        <div class="planner-week">
+          <button type="button" class="planner-control planner-week-control" id="planner-previous" aria-label="Vorherige Woche">‹</button>
+          <div><strong id="planner-week-label"></strong><span id="planner-week-range"></span></div>
+          <button type="button" class="planner-control planner-week-control" id="planner-next" aria-label="Nächste Woche">›</button>
+        </div>
+        <div id="planner-calendar-days" class="planner-calendar-days" role="group" aria-label="Tag wählen"></div>
+        <p id="planner-week-note" class="planner-week-note"></p>
+        <section id="planner-day" class="planner-day" aria-labelledby="planner-day-title">
+          <div class="planner-day-header">
+            <div><p id="planner-day-label"></p><h3 id="planner-day-title"></h3></div>
+            <p id="planner-day-time"></p>
+          </div>
+          <div id="planner-exercises"></div>
+        </section>
+        <div class="planner-result-actions">
+          <button type="button" class="button" id="planner-save">Auf diesem Gerät speichern</button>
+          <button type="button" class="planner-control" id="planner-print">Drucken / PDF</button>
+          <button type="button" class="planner-link-button" id="planner-forget" hidden>Gespeicherten Plan löschen</button>
+        </div>
+        <p id="planner-save-status" class="planner-help" role="status"></p>
+      </div>
+      <p id="planner-calendar-status" class="planner-sr" role="status"></p>
+    </section>
+  </div>
+
+  <p class="planner-coaching-link">Du möchtest deinen Plan gemeinsam besprechen? <a href="/coaching/">Persönliches Coaching entdecken</a></p>
+  <div id="planner-print-plan" class="planner-print-plan"></div>
+</div>

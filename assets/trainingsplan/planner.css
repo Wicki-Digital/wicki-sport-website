@@ -1,0 +1,302 @@
+.planner-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #10100f;
+  border-bottom: 1px solid var(--line);
+}
+
+.planner-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0e0e0d 25%, #0e0e0dee 48%, #0e0e0d35 80%, #0e0e0d86),
+    linear-gradient(0deg, #0e0e0d, transparent 52%),
+    url('/assets/wicki-training.webp') right 26% center / auto 206% no-repeat;
+  content: '';
+}
+
+.planner-wrap {
+  width: min(100% - 3rem, 73rem);
+  margin-inline: auto;
+}
+
+.planner-hero-content { padding-block: 3.1rem 3.3rem; }
+.planner-hero h1 { font-size: clamp(3.1rem, 7vw, 6rem); }
+.planner-hero p { max-width: 34ch; margin: 1rem 0 0; color: var(--text); }
+
+.planner-workspace {
+  padding-block: 1.75rem 3.5rem;
+  color-scheme: dark;
+}
+
+.planner-workspace [hidden] { display: none !important; }
+
+.planner-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.planner-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.planner-panel-heading { margin-bottom: 1.25rem; }
+.planner-panel-heading h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+.planner-panel-heading p { margin: 0; font-size: 0.9375rem; }
+
+.planner-group { min-width: 0; padding: 0; margin: 0 0 1rem; border: 0; }
+.planner-group legend { padding: 0; margin-bottom: 0.45rem; font-size: 0.9375rem; font-weight: 700; }
+.planner-segments { display: grid; gap: 0.375rem; }
+.planner-splits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.planner-weekdays { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.planner-segments label { position: relative; cursor: pointer; min-width: 0; }
+.planner-segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.planner-segments span,
+.planner-control {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.5rem;
+  color: var(--text);
+  background: #1d1c1a;
+  border: 1px solid #423c35;
+  border-radius: 0.375rem;
+  font: 700 0.875rem/1.25 Manrope, Arial, sans-serif;
+  text-align: center;
+}
+.planner-segments input:checked + span,
+.planner-calendar-days .planner-control[aria-pressed="true"] {
+  background: #2b2219;
+  border-color: var(--bronze);
+  color: #e4bc94;
+}
+.planner-segments input:focus-visible + span,
+.planner-fields :is(select, input):focus-visible,
+.planner-alternative select:focus-visible,
+.planner-exercise summary:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.planner-help { margin: 0.4rem 0 0; font-size: 0.8125rem; line-height: 1.5; color: #bdb4aa; font-weight: 400; }
+.planner-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.planner-fields label, .planner-alternative label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3125rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.planner-fields label .planner-help { margin: 0; }
+.planner-fields :is(select, input), .planner-alternative select {
+  min-height: 2.875rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.45rem 0.65rem;
+  background-color: #1d1c1a;
+  border: 1px solid #423c35;
+  border-radius: 0.375rem;
+  color: var(--text);
+  font: 600 1rem/1.25 Manrope, Arial, sans-serif;
+}
+.planner-fields select, .planner-alternative select {
+  appearance: none;
+  padding-inline-end: 2.1rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #c2b6a9 50%),
+    linear-gradient(135deg, #c2b6a9 50%, transparent 50%);
+  background-position: right 1.12rem center, right 0.8rem center;
+  background-size: 0.32rem 0.32rem;
+  background-repeat: no-repeat;
+}
+.planner-submit { width: 100%; margin-top: 1.25rem; border-radius: 0.375rem; }
+.planner-submit:disabled { cursor: default; opacity: 0.55; transform: none; }
+.planner-error {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid #eca39a;
+  background: #291c19;
+  color: #ffd3ca;
+  font-size: 0.875rem;
+}
+
+.planner-empty {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px dashed #46413a;
+  border-radius: 0.5rem;
+  background: #111110;
+}
+.planner-empty-days, .planner-calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375rem; }
+.planner-empty-days span {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid #2e2b26;
+  font: 700 0.8125rem/1.25 Manrope, Arial, sans-serif;
+  text-align: center;
+  color: #b6a99b;
+}
+.planner-empty-row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  background: #191816;
+  border: 1px solid #2d2a25;
+  border-radius: 0.375rem;
+}
+.planner-empty-row span { width: 38%; height: 0.4rem; border-radius: 2px; background: #302a24; }
+.planner-empty-row span + span { width: 24%; background: #26231f; }
+
+.planner-week {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border: 1px solid #423c35;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+.planner-week strong, .planner-week span { display: block; line-height: 1.35; }
+.planner-week span { color: #bdb4aa; font-size: 0.8125rem; }
+.planner-week-control { font-size: 1.65rem; }
+.planner-control:disabled { opacity: 0.4; cursor: default; }
+.planner-control:hover:not(:disabled) { border-color: var(--bronze); }
+.planner-calendar-days { margin-top: 0.55rem; }
+.planner-calendar-days .planner-control {
+  min-height: 3.5rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: 0;
+}
+.planner-calendar-days small { font-size: 0.75rem; font-weight: 600; color: #d0c5b9; }
+.planner-calendar-days .planner-training-date { border-bottom-color: var(--bronze); }
+.planner-week-note {
+  margin: 0.8rem 0 0;
+  color: #c2b8ad;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.planner-day { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid #423c35; }
+.planner-day-header { display: flex; align-items: end; justify-content: space-between; gap: 0.875rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.planner-day-header h3 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.1rem); }
+.planner-day-header p { margin: 0 0 0.3rem; font-size: 0.8125rem; }
+.planner-day-header #planner-day-label { color: var(--bronze); font-weight: 800; letter-spacing: 0.045em; }
+.planner-day-header #planner-day-time { margin: 0; color: #c2b8ad; }
+
+.planner-exercise-list { display: grid; gap: 0.45rem; }
+.planner-exercise {
+  border: 1px solid #423c35;
+  background: #1b1a18;
+  border-radius: 0.5rem;
+}
+.planner-exercise[open] { border-color: #88694e; }
+.planner-exercise summary {
+  position: relative;
+  display: block;
+  padding: 0.65rem 2.25rem 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+.planner-exercise summary::-webkit-details-marker { display: none; }
+.planner-exercise summary::after {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  color: var(--bronze);
+  content: '+';
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.planner-exercise[open] summary::after { content: '−'; }
+.planner-exercise summary strong { display: block; font-size: 1rem; line-height: 1.4; }
+.planner-exercise summary .planner-help { display: block; margin-top: 0.2rem; }
+.planner-exercise-body { padding: 0.6rem 0.8rem 0.8rem; border-top: 1px solid #39332d; }
+.planner-exercise-body p { margin: 0 0 0.55rem; font-size: 0.9375rem; }
+.planner-alternative { margin-top: 0.85rem; display: grid; gap: 0.5rem; }
+.planner-alternative .planner-control { justify-self: start; padding-inline: 0.875rem; }
+
+.planner-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 1.25rem; }
+.planner-result-actions :is(.button, .planner-control) { min-height: 2.75rem; padding: 0.6rem 0.9rem; border-radius: 0.375rem; }
+.planner-link-button {
+  min-height: 2.75rem;
+  padding: 0.4rem;
+  background: none;
+  border: 0;
+  color: #d9af85;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.planner-coaching-link { margin: 1.35rem 0 0; font-size: 0.9375rem; }
+.planner-coaching-link a, .planner-video a { color: #e4bc94; text-decoration: underline; text-underline-offset: 3px; }
+.planner-video { margin-block: 0.8rem; }
+.planner-video-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; font-size: 0.875rem; }
+.planner-video iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; margin-block: 0.75rem; border: 0; background: #080808; }
+.planner-print-plan { display: none; }
+.planner-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 52rem) {
+  .planner-layout { grid-template-columns: minmax(0, 1fr); }
+  .planner-workspace { padding-top: 1rem; }
+  .planner-hero::before {
+    background:
+      linear-gradient(90deg, #0e0e0d 3%, #0e0e0de0 45%, #0e0e0d1f),
+      linear-gradient(0deg, #0e0e0d, transparent 58%),
+      url('/assets/wicki-training.webp') right 22% / auto 166% no-repeat;
+  }
+}
+
+@media (max-width: 29rem) {
+  .planner-wrap { width: calc(100% - 1.25rem); }
+  .planner-hero-content { padding: 2rem 0.35rem 2.2rem; }
+  .planner-hero h1 { font-size: clamp(2.8rem, 11.5vw, 4.6rem); }
+  .planner-form, .planner-result { padding: 0.875rem; }
+  .planner-splits span { padding-inline: 0.15rem; }
+  .planner-weekdays span { padding-inline: 0; }
+  .planner-fields { gap: 0.65rem; }
+  .planner-fields :is(input, select) { padding-inline-start: 0.4rem; }
+}
+
+@media (max-width: 23rem) {
+  .planner-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  body[data-page="trainingsplan"] { background: white; color: black; }
+  body[data-page="trainingsplan"] > :is(header, footer, .skip),
+  .planner-hero, .planner-layout, .planner-coaching-link { display: none; }
+  .planner-wrap { width: 100%; padding: 0; }
+  .planner-print-plan { display: block; }
+  .planner-print-plan :is(h1, h2, h3, p, li) { color: black; }
+  .planner-print-plan h2 { font-size: 21pt; margin-block: 0.85rem 0.35rem; }
+  .planner-print-plan h3 { font-size: 16pt; margin-block: 0.5rem 0.25rem; break-after: avoid; }
+  .planner-print-plan .planner-print-title { font-size: 27pt; }
+  .planner-print-plan p { margin-bottom: 0.35rem; }
+  .planner-print-plan ul { margin-block: 0.2rem 0.65rem; }
+  .planner-print-day { break-inside: avoid; }
+}
