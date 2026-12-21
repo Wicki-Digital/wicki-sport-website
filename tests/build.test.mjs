@@ -91,3 +91,28 @@ test('Recipe lifecycle: draft, publish, multiple categories, safe text, nutritio
     rmSync(temporary, { recursive: true, force: true });
   }
 });
+
+test('Pancakes display ingredient groups, total recipe nutrition, and two recipe images', () => {
+  const read = path => readFileSync(resolve(project, path), 'utf8');
+  const slug = 'maple-protein-pancakes';
+  const recipe = JSON.parse(read(`content/recipes/${slug}.json`));
+  const html = read(`rezepte/${slug}/index.html`);
+  const structured = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+
+  assert.match(html, /<h3 class="ingredient-group-title">Für den Teig<\/h3>.*<h3 class="ingredient-group-title">Toppings<\/h3>/s);
+  assert.deepEqual(structured.recipeIngredient, recipe.ingredientGroups.flatMap(group => group.ingredients));
+  assert.match(html, /<th scope="col">Nur Pancakes<\/th><th scope="col">Mit Toppings<\/th>/);
+  assert.match(html, /<th scope="row">Kalorien<\/th><td>850 kcal<\/td><td>1[’']210 kcal<\/td>/);
+  assert.match(html, /<th scope="row">Protein<\/th><td>52 g<\/td><td>71 g<\/td>/);
+  assert.match(html, /<th scope="row">Kohlenhydrate<\/th><td>105 g<\/td><td>150 g<\/td>/);
+  assert.match(html, /<th scope="row">Fett<\/th><td>26 g<\/td><td>37 g<\/td>/);
+  assert.equal(structured.nutrition.calories, '605 kcal');
+  assert.equal(structured.nutrition.proteinContent, '35.5 g');
+  assert.doesNotMatch(html, /speck|bacon/i);
+  assert.equal(existsSync(resolve(project, 'rezepte/maple-bacon-protein-pancakes/index.html')), false);
+  assert.deepEqual(structured.image, [recipe.image, recipe.detailImage.image].map(image => `https://wickisport.ch${image}`));
+  assert.ok(html.includes(recipe.imageSmall));
+  assert.ok(html.includes(recipe.detailImage.image));
+  assert.match(read('rezepte/allgemeine-diaetrezepte/index.html'), /data-search="[^\"]*50 g Heidelbeeren[^\"]*"/);
+  assert.ok(read('sitemap.xml').includes(`/rezepte/${slug}/`));
+});
