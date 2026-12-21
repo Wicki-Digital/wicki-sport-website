@@ -1,0 +1,93 @@
+{
+  "status": "published",
+  "slug": "maple-protein-pancakes",
+  "title": "Maple Protein Pancakes mit 170 g Skyr",
+  "description": "Fluffige Dinkel-Pancakes mit einem ganzen Becher Skyr, Spiegeleiern und karamellisierter Banane. Heidelbeeren, Pekannüsse und Ahornsirup runden das süss-herzhafte Frühstück ab.",
+  "categories": ["allgemeine-diaetrezepte"],
+  "datePublished": "2026-12-21",
+  "servings": 2,
+  "servingsLabel": "2 Portionen (insgesamt 7–8 Pancakes)",
+  "prepMinutes": 15,
+  "cookMinutes": 20,
+  "restMinutes": 0,
+  "image": "/assets/maple-protein-pancakes.jpeg",
+  "imageSmall": "/assets/maple-protein-pancakes-640.jpeg",
+  "imageSmallWidth": 640,
+  "imageWidth": 1448,
+  "imageHeight": 1086,
+  "imageFit": "cover",
+  "imageAlt": "Goldbraune Protein-Pancakes mit einem Spiegelei, Banane, Heidelbeeren, Pekannüssen und Ahornsirup",
+  "detailImage": {
+    "image": "/assets/maple-protein-pancakes-detail.jpeg",
+    "imageWidth": 1536,
+    "imageHeight": 1024,
+    "imageFit": "contain",
+    "imageAlt": "Angeschnittene, fluffige Pancakes mit karamellisierter Banane, Heidelbeeren, Pekannüssen und Ahornsirup"
+  },
+  "ingredientGroups": [
+    {
+      "title": "Für den Teig",
+      "ingredients": [
+        "170 g Skyr nature",
+        "135 g Dinkelmehl hell",
+        "2 Eier",
+        "100–120 ml Vollmilch",
+        "1¾ TL Backpulver",
+        "1 Prise Salz",
+        "½ TL Bourbon-Vanille",
+        "10 g Butter zum Braten"
+      ]
+    },
+    {
+      "title": "Toppings",
+      "ingredients": [
+        "2 Spiegeleier",
+        "1 Banane",
+        "50 g Heidelbeeren",
+        "20 g Ahornsirup",
+        "10 g Pekannüsse",
+        "Etwas Zimt"
+      ]
+    }
+  ],
+  "steps": [
+    "Beide Eier für den Teig trennen und das Eiweiss steif schlagen.",
+    "Eigelb, Skyr und zunächst 100 ml Milch verrühren.",
+    "Dinkelmehl, Backpulver, Salz und Bourbon-Vanille hinzufügen und kurz vermischen.",
+    "Den Eischnee vorsichtig unterheben.",
+    "Bei Bedarf etwas Milch hinzugeben. Der Teig sollte dickflüssig bleiben.",
+    "Die Pancakes bei mittlerer Hitze mit etwas Butter pro Seite ca. 2 Minuten goldbraun backen.",
+    "Die Spiegeleier zubereiten und die Banane mit Zimt und Ahornsirup karamellisieren.",
+    "Die Pancakes mit Spiegeleiern, karamellisierter Banane, Heidelbeeren und Pekannüssen anrichten."
+  ],
+  "notes": "Mein Tipp für besonders fluffige Pancakes: Den Teig nur kurz vermischen und die Pancakes erst wenden, wenn sich an der Oberfläche kleine Bläschen bilden. Beim Braten niemals mit dem Pfannenwender flach drücken.\n\nDie gesamte Rezeptmenge ergibt etwa 7–8 Pancakes samt Toppings und lässt sich gut auf zwei Mahlzeiten aufteilen. Die Zubereitungszeit ist geschätzt. Die Bilder sind KI-generierte Serviervorschläge.",
+  "nutritionComparison": {
+    "variants": [
+      {
+        "label": "Nur Pancakes",
+        "kcal": 850,
+        "protein": 52,
+        "carbs": 105,
+        "fat": 26
+      },
+      {
+        "label": "Mit Toppings",
+        "kcal": 1210,
+        "protein": 71,
+        "carbs": 150,
+        "fat": 37
+      }
+    ],
+    "note": "Geschätzte Nährwerte für die gesamte Rezeptmenge (7–8 Pancakes) ohne beziehungsweise mit sämtlichen Toppings. Je nach Produkten und Mengen können die tatsächlichen Werte abweichen."
+  },
+  "nutritionPerServing": {
+    "kcal": 605,
+    "protein": 35.5,
+    "carbs": 75,
+    "fat": 18.5,
+    "note": "Geschätzt für eine halbe Rezeptmenge inklusive Toppings, basierend auf den obigen Gesamtwerten."
+  },
+  "tags": ["High Protein", "Pancakes", "Skyr", "Frühstück", "Brunch"],
+  "seoTitle": "Maple Protein Pancakes mit Skyr | Wicki Sport",
+  "seoDescription": "Fluffige Protein-Pancakes mit 170 g Skyr und Dinkelmehl, Spiegeleiern und karamellisierter Banane. Rezept für 7–8 Pancakes."
+}

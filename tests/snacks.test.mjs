@@ -14,11 +14,11 @@ const schema = html => JSON.parse(html.match(/<script type="application\/ld\+jso
 
 test('New entries use the intended categories without replacing the two keto recipes', () => {
   const expected = {
-    '': ['mediterrane-rindhack-bowl', 'low-carb-erdbeer-vanille-cheesecake', article.slug, 'keto-lachs-zucchini-spaghetti', 'keto-vanille-protein-cups'],
+    '': ['maple-protein-pancakes', 'mediterrane-rindhack-bowl', 'low-carb-erdbeer-vanille-cheesecake', article.slug, 'keto-lachs-zucchini-spaghetti', 'keto-vanille-protein-cups'],
     'low-carb/': ['mediterrane-rindhack-bowl'],
     'snacks/': ['low-carb-erdbeer-vanille-cheesecake', article.slug],
     'ketogen/': ['keto-lachs-zucchini-spaghetti', 'keto-vanille-protein-cups'],
-    'allgemeine-diaetrezepte/': []
+    'allgemeine-diaetrezepte/': ['maple-protein-pancakes']
   };
   for (const [category, slugs] of Object.entries(expected)) {
     const html = read(`rezepte/${category}index.html`);
