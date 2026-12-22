@@ -18,11 +18,13 @@ test('Customer login can go live and return to the invitation page without gatin
     assert.equal(result.status, 0, result.stderr);
     const pages = JSON.parse(read('scripts/generated-files.json')).filter(path => path.endsWith('.html'));
     assert.ok(pages.includes('kundenlogin/index.html'), 'Bookmarks need a permanent access page.');
+    assert.ok(pages.includes('preise/index.html'), 'The banner needs a dedicated price page.');
     for (const path of pages) {
       const html = read(path);
       for (const nav of ['id="main-nav"', 'class="footer-nav"']) {
         const links = html.match(new RegExp('<nav ' + nav + '.*?</nav>', 's'))[0];
         assert.ok(links.includes('href="' + url + '"') && links.includes('Kundenlogin'), path + ' ' + nav);
+        assert.match(links, /href="\/preise\/"[^>]*>Preise<\/a>/);
       }
       if (url === '/kundenlogin/') assert.ok(!html.includes('app.wickisport.ch'), path);
     }
@@ -50,16 +52,31 @@ test('Customer login can go live and return to the invitation page without gatin
   checkBuild('/kundenlogin/');
 });
 
-test('The five offers and the minimum term show regular and New Year prices', () => {
+test('The banner and both home links open the dedicated price page without a fragment', () => {
   const read = path => readFileSync(resolve(project, path), 'utf8');
-  const page = read('coaching/index.html');
-  assert.match(read('index.html'), /href="\/coaching\/#preise" data-new-year hidden/);
+  const home = read('index.html').match(/<main\b.*?<\/main>/s)[0];
+  assert.match(home, /class="new-year-link" href="\/preise\/" data-new-year hidden/);
+  assert.equal((home.match(/href="\/preise\/"/g) || []).length, 3);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/wickisport.ch\/preise\/<\/loc>/);
+  assert.match(read('coaching/index.html'), /<div class="price-sheet" id="preise">/);
+});
+
+for (const route of ['coaching', 'preise']) test(route + ' shows all prices, minimum term and included app login', () => {
+  const read = path => readFileSync(resolve(project, path), 'utf8');
+  const page = read(route + '/index.html');
   assert.match(page, /id="preise"/);
   assert.match(page, /26\. Dezember 2026 bis und mit 10\. Januar 2027/);
   assert.match(page, /ersten drei Monate/);
   assert.match(page, /ab dem vierten Monat wieder CHF 189\.–/);
-  const rows = [...page.matchAll(/<article class="price-row">([\s\S]+?)<\/article>/g)].map(m => m[1]);
+  assert.match(page, /id="komplettcoaching">\s*<h2>Komplettcoaching<\/h2>/);
+  const rows = [...page.matchAll(/<article class="price-row"[^>]*>([\s\S]+?)<\/article>/g)].map(m => m[1]);
   assert.equal(rows.length, 5);
+  assert.match(rows[4], /eigenes Login für die Coaching-App/);
+  assert.match(rows[4], /persönlicher Kundenbereich mit App/);
+  assert.match(rows[4], /Training und Ernährung/);
+  assert.match(rows[4], /Fortschritte/);
+  assert.doesNotMatch(rows.slice(0,4).join(''), /Coaching-App/);
+  assert.match(rows[3], /Gym/);
   const amounts = rows.map(row => [
     row.match(/<h2>(.*?)<\/h2>/)[1],
     ...Array.from(row.matchAll(/<strong data-regular>CHF (.*?)<\/strong>/g), match => match[1]),

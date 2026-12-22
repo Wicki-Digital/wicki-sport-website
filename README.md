@@ -10,7 +10,8 @@ Domain und E-Mail: Infomaniak. Website: GitHub Pages.
 | Startseite | `/` |
 | Philosophie | `/philosophie/` |
 | Über mich | `/ueber-mich/` |
-| Coaching, Preise und Kontakt | `/coaching/`, `/coaching/#preise` und `/coaching/#kontakt` |
+| Coaching und Kontakt | `/coaching/`, `/coaching/#preise` und `/coaching/#kontakt` |
+| Preisübersicht | `/preise/` |
 | Kundenlogin und Einladung | `/kundenlogin/` |
 | Trainingsplaner | `/trainingsplan/` |
 | Wissen | `/wissen/` |
@@ -36,9 +37,9 @@ Keine npm-Pakete oder neue Hostingdienste sind erforderlich. Die fertigen HTML-D
 
 ## Preise und Neujahrsaktion
 
-Die regulären Preise stehen in `content/pages/coaching.html`. Der Generator berechnet aus den CHF-Beträgen auch die Aktionspreise. Beim Komplettcoaching sind Monatsbeitrag und Gesamtpreis für drei Monate angegeben.
+Die Preisübersicht und die Coaching-Seite verwenden dieselben Angebote aus `content/angebote.json`. Der Generator berechnet die Aktionspreise und den Gesamtpreis für die drei Monate Mindestlaufzeit des Komplettcoachings.
 
-Die Startseite und die Coaching-Seite kündigen die Aktion vorab an. Für Buchungen vom 26.12.2026 bis und mit 10.01.2027 gilt ein Rabatt von 15 % auf alle fünf Angebote. Beim Komplettcoaching gilt er für die ersten drei Monate. Danach kostet eine Fortsetzung regulär CHF 189.– pro Monat.
+Die Startseite, die Preisübersicht und die Coaching-Seite kündigen die Aktion vorab an. Für Buchungen vom 26.12.2026 bis und mit 10.01.2027 gilt ein Rabatt von 15 % auf alle fünf Angebote. Beim Komplettcoaching gilt er für die ersten drei Monate. Danach kostet eine Fortsetzung regulär CHF 189.– pro Monat.
 
 `app.js` schaltet die Anzeige jeweils um Mitternacht Schweizer Zeit um. Ab dem 11.01.2027 verschwinden die Aktionshinweise. Ohne JavaScript bleiben die regulären Preise sichtbar. Buchungen und Abrechnung erfolgen im persönlichen Kontakt.
 

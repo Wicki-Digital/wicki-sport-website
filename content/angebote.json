@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Trainingsplan",
+    "price": 99,
+    "unit": "einmalig",
+    "summary": "Dein persönlicher Plan für 8 bis 12 Wochen",
+    "description": "Dein Plan für 8 bis 12 Wochen enthält Übungen, Sätze und Wiederholungen. Du erfährst, wann du das Gewicht steigerst."
+  },
+  {
+    "name": "Ernährungsplan",
+    "price": 119,
+    "unit": "einmalig",
+    "summary": "Beispielmenüs, Portionen und Einkaufsliste",
+    "description": "Du erhältst Beispielmenüs mit Portionsangaben, eine Einkaufsliste und Ideen für Mahlzeiten unterwegs."
+  },
+  {
+    "name": "Training & Ernährung",
+    "price": 179,
+    "unit": "einmalig",
+    "summary": "Beide Pläne mit Besprechung nach zwei Wochen",
+    "description": "Ich stimme beide Pläne aufeinander ab. Nach zwei Wochen besprechen wir, was funktioniert und was ich anpassen soll."
+  },
+  {
+    "name": "Personal Training",
+    "price": 80,
+    "unit": "60 Minuten",
+    "summary": "Der Eintritt ins Gym ist nicht inbegriffen.",
+    "description": "Ich zeige dir die Übungen und korrigiere deine Technik. Der Eintritt ins Gym ist im Stundenpreis nicht enthalten."
+  },
+  {
+    "id": "komplettcoaching",
+    "name": "Komplettcoaching",
+    "price": 189,
+    "unit": "pro Monat",
+    "summary": "Beide Pläne, Austausch alle zwei Wochen und Begleitung per WhatsApp",
+    "description": "Du erhältst beide Pläne. Wir tauschen uns alle zwei Wochen persönlich aus. Ich passe die Pläne laufend an und unterstütze dich per WhatsApp.",
+    "minimumMonths": 3,
+    "app": "Du erhältst ein eigenes Login für die Coaching-App. Dort findest du deine Pläne für Training und Ernährung, hältst deine Fortschritte fest und siehst, wie du dich entwickelst."
+  }
+]

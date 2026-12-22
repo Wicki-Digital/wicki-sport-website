@@ -17,6 +17,7 @@ const loginStatus = loginOption ? loginOption.split('=')[1] : JSON.parse(read(lo
 required(['vorschau', 'live'].includes(loginStatus), 'Ungültiger Kundenlogin-Status.');
 const loginLive = loginStatus === 'live';
 const loginUrl = loginLive ? 'https://app.wickisport.ch/' : loginPage;
+const offers = JSON.parse(read('content/angebote.json'));
 const loginIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="2"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"></path></svg>';
 const categories = [
   { slug: 'low-carb', name: 'Low Carb', kicker: 'WENIGER KOHLENHYDRATE', text: 'Ideen für Mahlzeiten mit reduziertem Kohlenhydratanteil.' },
@@ -27,6 +28,7 @@ const categories = [
 const navigation = [
   ['start', '/', 'Startseite'], ['philosophie', '/philosophie/', 'Philosophie'],
   ['ueber-mich', '/ueber-mich/', 'Über mich'], ['coaching', '/coaching/', 'Coaching'],
+  ['preise', '/preise/', 'Preise'],
   ['trainingsplan', '/trainingsplan/', 'Trainingsplan'], ['wissen', '/wissen/', 'Wissen'],
   ['rezepte', '/rezepte/', 'Rezepte'], ['kundenlogin', loginUrl, 'Kundenlogin']
 ];
@@ -35,6 +37,7 @@ const pages = [
   { key: 'philosophie', path: '/philosophie/', title: 'Meine Philosophie | Wicki Sport', heading: 'LANGFRISTIG DENKEN.<br><em>KONSEQUENT HANDELN.</em>', intro: 'Training, Ernährung und Lifestyle gehören zusammen. Ein guter Plan berücksichtigt alle drei.', description: 'Die Philosophie von Wicki Sport: individuelles Training, alltagstaugliche Ernährung und Routinen für langfristige Entwicklung.' },
   { key: 'ueber-mich', path: '/ueber-mich/', title: 'Über Matthias Wicki | Wicki Sport', heading: 'TRAINING GEHÖRT<br><em>ZU MEINEM LEBEN.</em>', intro: 'Lerne den Menschen hinter Wicki Sport und meinen Blick auf Training und Alltag kennen.', description: 'Matthias Wicki stellt sich vor: 16 Jahre Trainingserfahrung, Alltag als Polizist und der persönliche Ansatz hinter Wicki Sport.' },
   { key: 'coaching', path: '/coaching/', title: 'Coaching – Angebote & Preise | Wicki Sport', heading: 'ANGEBOTE <em>&amp; PREISE</em>', intro: 'Du kannst mit einem einzelnen Plan starten oder dich bei Training und Ernährung regelmässig begleiten lassen.', description: 'Alle Preise für Trainingsplan, Ernährungsplan, Personal Training und Komplettcoaching mit Matthias Wicki. Vereinbare dein kostenloses Erstgespräch.' },
+  { key: 'preise', path: '/preise/', title: 'Preisliste für Training und Ernährung | Wicki Sport', description: 'Alle fünf Angebote im Überblick, vom einzelnen Plan bis zum monatlichen Komplettcoaching mit persönlichem Kundenbereich und Coaching-App.' },
   {
     key: 'kundenlogin', path: loginPage, title: 'Kundenlogin fürs Coaching | Wicki Sport',
     heading: 'DEIN COACHING.<br><em>DEIN ZUGANG.</em>',
@@ -65,9 +68,9 @@ function newYearOffer(page) {
   const dates = '<time datetime="2026-12-26">26.12.2026</time> – <time datetime="2027-01-10">10.01.2027</time>';
   const label = '<span data-upcoming>Neujahrsaktion</span><span data-active hidden>Jetzt buchen</span>';
   if (page === 'start') {
-    return `<a class="new-year-link" href="/coaching/#preise" data-new-year hidden>
+    return `<a class="new-year-link" href="/preise/" data-new-year hidden>
       <strong>${label}</strong><span>15 % Rabatt auf alle fünf Angebote</span>
-      <span class="offer-dates">${dates} <span aria-hidden="true">↗</span></span>
+      <span class="offer-dates">${dates} <span>Preise ansehen ↗</span></span>
     </a>`;
   }
   return `<aside class="new-year-banner" data-new-year hidden aria-label="Neujahrsaktion">
@@ -75,14 +78,37 @@ function newYearOffer(page) {
       <h2>Mit 15 % Rabatt ins neue Jahr</h2>
       <p>Buche vom 26. Dezember 2026 bis und mit 10. Januar 2027 und spare 15 % auf alle fünf Angebote. Beim Komplettcoaching gilt der Rabatt für die ersten drei Monate.</p>
     </div>
-    <a href="#kontakt" class="text-link">ERSTGESPRÄCH ANFRAGEN <span aria-hidden="true">↓</span></a>
+${page === 'coaching' ? '    <a href="/preise/" class="text-link">ZUR PREISÜBERSICHT <span aria-hidden="true">↗</span></a>' : ''}
   </aside>`;
 }
+const formatPrice = cents => 'CHF ' + (cents % 100 ? (cents / 100).toFixed(2) : (cents / 100) + '.–');
 function offerPrice(francs) {
-  const format = cents => 'CHF ' + (cents % 100 ? (cents / 100).toFixed(2) : (cents / 100) + '.–');
-  const regular = format(francs * 100);
-  const discounted = format(francs * 85);
+  const regular = formatPrice(francs * 100);
+  const discounted = formatPrice(francs * 85);
   return `<span class="price-amount"><strong data-regular>${regular}</strong><span data-active hidden><s><span class="visually-hidden">Regulär </span>${regular}</s> <strong><span class="visually-hidden">Aktionspreis </span>${discounted}</strong></span></span>`;
+}
+function priceSheet(compact) {
+  const rows = offers.map(offer => {
+    const { name, price, unit, summary, description, minimumMonths, app } = offer;
+    required(Number.isInteger(price) && price > 0 && [name, unit, description, summary].every(nonempty), 'Ungültiges Angebot.');
+    const access = app ? `
+      <div class="app-benefit">
+        <h3>${loginIcon} Dein persönlicher Kundenbereich mit App</h3>
+        <p>${escape(app)}</p>
+      </div>` : '';
+    const term = minimumMonths ? `
+      <div class="price-total">Gesamtpreis für die Mindestlaufzeit von ${minimumMonths}&nbsp;Monaten ${offerPrice(price * minimumMonths)}</div>
+      <p class="renewal" data-active hidden>Wenn du weitermachst, zahlst du ab dem vierten Monat wieder ${formatPrice(price * 100)} pro Monat.</p>` : '';
+    return `<article class="price-row"${offer.id ? ` id="${escape(offer.id)}"` : ''}>
+      <h2>${escape(name)}</h2>
+      <p>${escape(compact ? summary : description)}</p>
+      <div class="price">${offerPrice(price)} ${escape(unit)}</div>${access}${term}
+    </article>`;
+  });
+  return `<div class="price-sheet" id="preise">
+    <div class="price-columns" aria-hidden="true"><span>Angebot</span><span data-regular>Preis</span><span data-active hidden>Aktionspreis</span></div>
+    ${rows.join('\n    ')}
+  </div>`;
 }
 function render(page, main, schema = null) {
   const links = navigation.map(([key, path, label]) => {
@@ -98,7 +124,7 @@ function render(page, main, schema = null) {
     PAGE_KEY: page.key, NAVIGATION: links.join(''), FOOTER_NAVIGATION: links.join(''),
     MAIN: main.replace('{{CATEGORY_CARDS}}', categoryCards())
       .replace('{{NEW_YEAR}}', newYearOffer(page.key))
-      .replace(/\{\{CHF (\d+)\}\}/g, (_, francs) => offerPrice(Number(francs)))
+      .replace('{{PRICE_SHEET}}', () => priceSheet(page.key === 'preise'))
       .replace('{{APP_PRIVACY}}', loginLive ? `<h2>Coaching-App</h2><p>Für deinen persönlichen Kundenbereich gilt die <a href="${loginUrl}datenschutz/">Datenschutzerklärung der Coaching-App</a>.</p>` : '')
       .replace('{{KUNDENLOGIN_URL}}', loginUrl)
       .replace('{{KUNDENLOGIN_ACTION}}', loginLive ? `<a class="button" href="${loginUrl}">ZUM KUNDENLOGIN <span aria-hidden="true">↗</span></a>` : ''),
@@ -284,7 +310,7 @@ const generatedManifest = resolve(root, 'scripts/generated-files.json');
 const previous = existsSync(generatedManifest) ? JSON.parse(readFileSync(generatedManifest, 'utf8')) : [];
 for (const path of previous) {
   // Only remove tracked generator output, never source files or arbitrary paths.
-  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || path === 'trainingsplan/index.html' || path === 'kundenlogin/index.html' || /^(?:philosophie|ueber-mich|coaching|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
+  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || path === 'trainingsplan/index.html' || path === 'kundenlogin/index.html' || /^(?:philosophie|ueber-mich|coaching|preise|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
   if (!output.has(path) && existsSync(resolve(root, path))) unlinkSync(resolve(root, path));
 }
 for (const [path, text] of output) {

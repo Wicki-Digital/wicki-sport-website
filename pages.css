@@ -37,12 +37,22 @@ input:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
 .new-year-link strong,.new-year-banner .eyebrow,.price-columns{text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;font-weight:800}
 .offer-dates{white-space:nowrap;font-variant-numeric:tabular-nums}
 .new-year-link .offer-dates{font-size:.81rem}
-.new-year-link .offer-dates span{margin-left:6px}
+.new-year-link .offer-dates span{margin-left:8px;text-decoration:underline;text-underline-offset:3px}
 [data-page="coaching"] .page-intro{padding-bottom:32px;border:0}
 [data-page="coaching"] .breadcrumbs{margin-bottom:26px}
 [data-page="coaching"] .page-intro-text{margin-top:16px;max-width:62ch}
 .coaching-prices{padding-block:0}
-#preise{--inset:clamp(20px,4vw,64px);border-top:4px solid var(--bronze)}
+.offer-list{--inset:clamp(20px,4vw,64px);border-top:4px solid var(--bronze)}
+.price-overview{padding-block:clamp(20px,3vw,42px) 65px;max-width:1340px}
+.price-overview h1{font-size:clamp(30px,6vw,64px);margin-bottom:22px}
+.price-overview .new-year-banner{padding-block:18px}
+.price-overview .new-year-banner h2{font-size:1.6rem}
+.price-overview .new-year-banner p:last-child{max-width:none;font-size:.94rem;line-height:1.55}
+.price-overview .price-row{padding-block:15px;row-gap:4px}
+.price-overview .price-row h2{font-size:clamp(1.08rem,1.6vw,1.3rem)}
+.price-overview .price-row p{font-size:.92rem}
+.price-overview .price-columns{padding-top:14px}
+.price-overview>.text-link{margin-top:16px}
 .new-year-banner,.price-contact{display:flex;justify-content:space-between;align-items:center;gap:20px 40px}
 .new-year-banner{background:#211c17;padding:25px var(--inset) 28px}
 .new-year-banner p,.price-contact p{margin:0}
@@ -68,6 +78,10 @@ input:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
 .price-total strong{font-size:1.1rem}
 .price-total .price-amount{text-align:right}
 .price-row .renewal{font-size:.88rem;max-width:none}
+.app-benefit{grid-column:1/-1;margin:12px 0 6px;padding:16px 20px;border-left:3px solid #a06638;background:#f7efe4}
+.app-benefit h3{display:flex;align-items:center;gap:9px;margin:0 0 6px;color:#79401f;font:800 1.06rem/1.4 Manrope,Arial,sans-serif}
+.app-benefit svg{flex:none;width:1.1em;height:1.1em}
+.price-row .app-benefit p{max-width:82ch}
 .shift-work{background:#f7efe4;padding:30px var(--inset);border-top:1px solid #dcc7b2}
 .shift-work h2{text-transform:uppercase;color:#79401f}
 .shift-work p{max-width:90ch}
@@ -78,6 +92,11 @@ input:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
   .new-year-link{flex-wrap:wrap;column-gap:13px}
 }
 @media(max-width:650px){
+  .app-benefit{margin:4px 0;padding:14px}
+  .app-benefit h3{font-size:1rem;align-items:baseline}
+  .price-overview .price-row{row-gap:6px}
+  .price-overview .price{order:-1}
+  .price-overview .price-row h2{order:-2}
   .new-year-link{flex-direction:column;gap:2px;font-size:.87rem}
   .price-columns{display:none}
   .price-row{display:flex;flex-direction:column;gap:10px;padding:22px 0}
