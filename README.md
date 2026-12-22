@@ -10,7 +10,8 @@ Domain und E-Mail: Infomaniak. Website: GitHub Pages.
 | Startseite | `/` |
 | Philosophie | `/philosophie/` |
 | Über mich | `/ueber-mich/` |
-| Coaching und Kontakt | `/coaching/` und `/coaching/#kontakt` |
+| Coaching, Preise und Kontakt | `/coaching/`, `/coaching/#preise` und `/coaching/#kontakt` |
+| Kundenlogin und Einladung | `/kundenlogin/` |
 | Trainingsplaner | `/trainingsplan/` |
 | Wissen | `/wissen/` |
 | Alle Rezepte | `/rezepte/` |
@@ -32,6 +33,34 @@ Die Rezeptkategorien sind vorbereitet. Zu Beginn sind noch keine Rezepte veröff
 - Die erzeugten `index.html`-Dateien nicht direkt bearbeiten: Der nächste Build würde solche Änderungen überschreiben.
 
 Keine npm-Pakete oder neue Hostingdienste sind erforderlich. Die fertigen HTML-Dateien werden im Repository gespeichert und vom bestehenden GitHub-Pages-Deployment ausgeliefert. `CNAME` und die Domain bleiben erhalten. Der Generator wird vor dem Commit lokal oder in Codex ausgeführt, nicht automatisch durch GitHub Pages.
+
+## Preise und Neujahrsaktion
+
+Die regulären Preise stehen in `content/pages/coaching.html`. Der Generator berechnet aus den CHF-Beträgen auch die Aktionspreise. Beim Komplettcoaching sind Monatsbeitrag und Gesamtpreis für drei Monate angegeben.
+
+Die Startseite und die Coaching-Seite kündigen die Aktion vorab an. Für Buchungen vom 26.12.2026 bis und mit 10.01.2027 gilt ein Rabatt von 15 % auf alle fünf Angebote. Beim Komplettcoaching gilt er für die ersten drei Monate. Danach kostet eine Fortsetzung regulär CHF 189.– pro Monat.
+
+`app.js` schaltet die Anzeige jeweils um Mitternacht Schweizer Zeit um. Ab dem 11.01.2027 verschwinden die Aktionshinweise. Ohne JavaScript bleiben die regulären Preise sichtbar. Buchungen und Abrechnung erfolgen im persönlichen Kontakt.
+
+## Kundenlogin freischalten und zurückstellen
+
+In der Vorschau führen Hauptnavigation, Fusszeile und Coaching-Seite zu `/kundenlogin/`. Dort erfahren Kundinnen und Kunden, wie sie ihre Einladung erhalten und Matthias erreichen. Der [Trainingsplaner](https://wickisport.ch/trainingsplan/) bleibt kostenlos und ohne Anmeldung erreichbar.
+
+Sobald die App unter `https://app.wickisport.ch/` bereit ist und du die Anmeldung mit einer Einladung geprüft hast, schaltest du die Links im Website-Ordner um.
+
+```sh
+node scripts/build.mjs --kundenlogin=live
+```
+
+Die Links führen dann direkt zur App. Für bestehende Lesezeichen bleibt `/kundenlogin/` mit einem Link zur App erreichbar. Die öffentliche Website nimmt keine Zugangsdaten entgegen.
+
+Mit diesem Befehl stellst du bei Bedarf wieder die Vorschau her.
+
+```sh
+node scripts/build.mjs --kundenlogin=vorschau
+```
+
+Beide Befehle erzeugen die Website lokal und speichern die Auswahl in `content/kundenlogin.json`. Ein normaler Build mit `node scripts/build.mjs` behält sie bei. Führe nach jedem Wechsel die [Prüfungen](#prüfen) aus und veröffentliche die Konfiguration zusammen mit den erzeugten Dateien über den bestehenden GitHub-Pages-Ablauf. Die Befehle selbst veröffentlichen nichts und ändern den Betrieb der App nicht.
 
 ## Übungsvideos im Trainingsplaner ergänzen
 

@@ -8,6 +8,16 @@ const site = 'https://wickisport.ch';
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
+const loginConfig = 'content/kundenlogin.json';
+const loginPage = '/kundenlogin/';
+const loginOption = process.argv[2];
+required(process.argv.length === 2 || (process.argv.length === 3 && /^--kundenlogin=(vorschau|live)$/.test(loginOption)),
+  'Aufruf: node scripts/build.mjs [--kundenlogin=vorschau|--kundenlogin=live]');
+const loginStatus = loginOption ? loginOption.split('=')[1] : JSON.parse(read(loginConfig)).status;
+required(['vorschau', 'live'].includes(loginStatus), 'Ungültiger Kundenlogin-Status.');
+const loginLive = loginStatus === 'live';
+const loginUrl = loginLive ? 'https://app.wickisport.ch/' : loginPage;
+const loginIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="2"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"></path></svg>';
 const categories = [
   { slug: 'low-carb', name: 'Low Carb', kicker: 'WENIGER KOHLENHYDRATE', text: 'Ideen für Mahlzeiten mit reduziertem Kohlenhydratanteil.' },
   { slug: 'ketogen', name: 'Ketogene Rezepte', kicker: 'BEWUSST ZUSAMMENSTELLEN', text: 'Rezepte mit sehr wenig Kohlenhydraten für eine ketogene Ernährung.' },
@@ -18,13 +28,21 @@ const navigation = [
   ['start', '/', 'Startseite'], ['philosophie', '/philosophie/', 'Philosophie'],
   ['ueber-mich', '/ueber-mich/', 'Über mich'], ['coaching', '/coaching/', 'Coaching'],
   ['trainingsplan', '/trainingsplan/', 'Trainingsplan'], ['wissen', '/wissen/', 'Wissen'],
-  ['rezepte', '/rezepte/', 'Rezepte']
+  ['rezepte', '/rezepte/', 'Rezepte'], ['kundenlogin', loginUrl, 'Kundenlogin']
 ];
 const pages = [
   { key: 'start', path: '/', title: 'Wicki Sport | Training, Ernährung & Lifestyle Schweiz', description: 'Persönliches Coaching mit Matthias Wicki: Training, Ernährung und Gewohnheiten, die in deinen Alltag passen. Entdecke Wicki Sport.' },
   { key: 'philosophie', path: '/philosophie/', title: 'Meine Philosophie | Wicki Sport', heading: 'LANGFRISTIG DENKEN.<br><em>KONSEQUENT HANDELN.</em>', intro: 'Training, Ernährung und Lifestyle gehören zusammen. Ein guter Plan berücksichtigt alle drei.', description: 'Die Philosophie von Wicki Sport: individuelles Training, alltagstaugliche Ernährung und Routinen für langfristige Entwicklung.' },
   { key: 'ueber-mich', path: '/ueber-mich/', title: 'Über Matthias Wicki | Wicki Sport', heading: 'TRAINING GEHÖRT<br><em>ZU MEINEM LEBEN.</em>', intro: 'Lerne den Menschen hinter Wicki Sport und meinen Blick auf Training und Alltag kennen.', description: 'Matthias Wicki stellt sich vor: 16 Jahre Trainingserfahrung, Alltag als Polizist und der persönliche Ansatz hinter Wicki Sport.' },
-  { key: 'coaching', path: '/coaching/', title: 'Coaching für Training, Ernährung & Lifestyle | Wicki Sport', heading: 'DEIN ZIEL.<br><em>GEMEINSAM PLANEN.</em>', intro: 'Persönliche Begleitung beginnt mit deiner Ausgangslage, deinen Möglichkeiten und deinem Alltag.', description: 'Individuelle Trainingsplanung, Ernährungsstruktur und Lifestylecoaching mit Matthias Wicki. Finde das passende Angebot und nimm Kontakt auf.' },
+  { key: 'coaching', path: '/coaching/', title: 'Coaching – Angebote & Preise | Wicki Sport', heading: 'ANGEBOTE <em>&amp; PREISE</em>', intro: 'Du kannst mit einem einzelnen Plan starten oder dich bei Training und Ernährung regelmässig begleiten lassen.', description: 'Alle Preise für Trainingsplan, Ernährungsplan, Personal Training und Komplettcoaching mit Matthias Wicki. Vereinbare dein kostenloses Erstgespräch.' },
+  {
+    key: 'kundenlogin', path: loginPage, title: 'Kundenlogin fürs Coaching | Wicki Sport',
+    heading: 'DEIN COACHING.<br><em>DEIN ZUGANG.</em>',
+    intro: loginLive
+      ? 'Du hast deine Einladung von mir erhalten? Hier geht es zu deinem persönlichen Coaching.'
+      : 'Der Kundenbereich ist noch in Vorbereitung. Du bist schon bei mir im Coaching? Zum Start erhältst du deine persönliche Einladung direkt von mir.',
+    description: 'Informationen zum Kundenlogin und zur persönlichen Einladung ins Coaching von Matthias Wicki.'
+  },
   {
     key: 'trainingsplan', path: '/trainingsplan/', title: 'Trainingsplan erstellen | Wicki Sport',
     description: 'Erstelle einen Krafttrainingsplan passend zu deinem Ziel, deinem Trainingsstand, deiner verfügbaren Zeit und deinem Equipment.',
@@ -43,15 +61,47 @@ function heading(label, title, intro = '', parent = null) {
 function categoryCards(includeSnacks = false) {
   return `<div class="category-grid">${categories.filter(c => includeSnacks || c.slug !== 'snacks').map((c, i) => `<a class="category-card category-${c.slug}" href="/rezepte/${c.slug}/"><span class="category-index" aria-hidden="true">0${i + 1}</span><div><p class="eyebrow">${c.kicker}</p><h3>${c.name}</h3><p>${c.text}</p><span class="text-link">KATEGORIE ENTDECKEN ↗</span></div></a>`).join('')}</div>`;
 }
+function newYearOffer(page) {
+  const dates = '<time datetime="2026-12-26">26.12.2026</time> – <time datetime="2027-01-10">10.01.2027</time>';
+  const label = '<span data-upcoming>Neujahrsaktion</span><span data-active hidden>Jetzt buchen</span>';
+  if (page === 'start') {
+    return `<a class="new-year-link" href="/coaching/#preise" data-new-year hidden>
+      <strong>${label}</strong><span>15 % Rabatt auf alle fünf Angebote</span>
+      <span class="offer-dates">${dates} <span aria-hidden="true">↗</span></span>
+    </a>`;
+  }
+  return `<aside class="new-year-banner" data-new-year hidden aria-label="Neujahrsaktion">
+    <div><p class="eyebrow">${label} <span class="offer-dates">${dates}</span></p>
+      <h2>Mit 15 % Rabatt ins neue Jahr</h2>
+      <p>Buche vom 26. Dezember 2026 bis und mit 10. Januar 2027 und spare 15 % auf alle fünf Angebote. Beim Komplettcoaching gilt der Rabatt für die ersten drei Monate.</p>
+    </div>
+    <a href="#kontakt" class="text-link">ERSTGESPRÄCH ANFRAGEN <span aria-hidden="true">↓</span></a>
+  </aside>`;
+}
+function offerPrice(francs) {
+  const format = cents => 'CHF ' + (cents % 100 ? (cents / 100).toFixed(2) : (cents / 100) + '.–');
+  const regular = format(francs * 100);
+  const discounted = format(francs * 85);
+  return `<span class="price-amount"><strong data-regular>${regular}</strong><span data-active hidden><s><span class="visually-hidden">Regulär </span>${regular}</s> <strong><span class="visually-hidden">Aktionspreis </span>${discounted}</strong></span></span>`;
+}
 function render(page, main, schema = null) {
-  const links = navigation.map(([key, path, label]) => `<a href="${path}"${page.key === key ? ` aria-current="${page.path === path ? 'page' : 'true'}"` : ''}>${label}</a>`);
+  const links = navigation.map(([key, path, label]) => {
+    const current = page.key === key && path.startsWith('/') ? ` aria-current="${page.path === path ? 'page' : 'true'}"` : '';
+    const login = key === 'kundenlogin';
+    return `<a href="${path}"${current}${login ? ' class="login-link"' : ''}>${login ? loginIcon : ''}${label}</a>`;
+  });
   const values = {
     TITLE: escape(page.title), DESCRIPTION: escape(page.description), URL: site + page.path,
     OG_TYPE: page.recipe ? 'article' : 'website',
     IMAGE_URL: site + (page.image || '/assets/wicki-stage.jpeg'),
     IMAGE_ALT: escape(page.imageAlt || 'Matthias Wicki bei einer Bodybuilding-Pose auf der Bühne'),
     PAGE_KEY: page.key, NAVIGATION: links.join(''), FOOTER_NAVIGATION: links.join(''),
-    MAIN: main.replace('{{CATEGORY_CARDS}}', categoryCards()),
+    MAIN: main.replace('{{CATEGORY_CARDS}}', categoryCards())
+      .replace('{{NEW_YEAR}}', newYearOffer(page.key))
+      .replace(/\{\{CHF (\d+)\}\}/g, (_, francs) => offerPrice(Number(francs)))
+      .replace('{{APP_PRIVACY}}', loginLive ? `<h2>Coaching-App</h2><p>Für deinen persönlichen Kundenbereich gilt die <a href="${loginUrl}datenschutz/">Datenschutzerklärung der Coaching-App</a>.</p>` : '')
+      .replace('{{KUNDENLOGIN_URL}}', loginUrl)
+      .replace('{{KUNDENLOGIN_ACTION}}', loginLive ? `<a class="button" href="${loginUrl}">ZUM KUNDENLOGIN <span aria-hidden="true">↗</span></a>` : ''),
     PAGE_ASSETS: (page.stylesheet ? `\n  <link rel="stylesheet" href="${escape(page.stylesheet)}">` : '')
       + (page.module ? `\n  <script type="module" src="${escape(page.module)}"></script>` : ''),
     STRUCTURED_DATA: schema ? `\n  <script type="application/ld+json">${json(schema)}</script>` : ''
@@ -234,7 +284,7 @@ const generatedManifest = resolve(root, 'scripts/generated-files.json');
 const previous = existsSync(generatedManifest) ? JSON.parse(readFileSync(generatedManifest, 'utf8')) : [];
 for (const path of previous) {
   // Only remove tracked generator output, never source files or arbitrary paths.
-  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || path === 'trainingsplan/index.html' || /^(?:philosophie|ueber-mich|coaching|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
+  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || path === 'trainingsplan/index.html' || path === 'kundenlogin/index.html' || /^(?:philosophie|ueber-mich|coaching|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
   if (!output.has(path) && existsSync(resolve(root, path))) unlinkSync(resolve(root, path));
 }
 for (const [path, text] of output) {
@@ -244,4 +294,5 @@ for (const [path, text] of output) {
   writeFileSync(target, text.endsWith('\n') ? text : text + '\n');
 }
 writeFileSync(generatedManifest, JSON.stringify([...output.keys()].sort(), null, 2) + '\n');
+if (loginOption) writeFileSync(resolve(root, loginConfig), JSON.stringify({ status: loginStatus }, null, 2) + '\n');
 console.log(`${urls.length} Seiten erstellt; ${recipes.length} veröffentlichte Rezepte, ${allRecipes.length - recipes.length} Entwürfe.`);

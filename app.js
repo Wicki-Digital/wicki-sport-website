@@ -26,6 +26,31 @@ if (menu && nav) {
 }
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+const newYearOffer = document.querySelector('[data-new-year]');
+if (newYearOffer) {
+  // Both Swiss midnight boundaries fall in CET. The last booking day is inclusive.
+  const start = Date.parse('2026-12-26T00:00:00+01:00');
+  const end = Date.parse('2027-01-11T00:00:00+01:00');
+  let timer;
+  function showOffer() {
+    const now = Date.now();
+    const active = now >= start && now < end;
+    newYearOffer.hidden = now >= end;
+    document.querySelectorAll('[data-upcoming]').forEach(node => { node.hidden = now >= start; });
+    document.querySelectorAll('[data-active]').forEach(node => { node.hidden = !active; });
+    document.querySelectorAll('[data-regular]').forEach(node => { node.hidden = active; });
+    clearTimeout(timer);
+    if (now < end) {
+      const nextChange = now < start ? start : end;
+      timer = setTimeout(showOffer, Math.min(nextChange - now, 86400000));
+    }
+  }
+  showOffer();
+  window.addEventListener('pageshow', showOffer);
+  document.addEventListener('visibilitychange', showOffer);
+}
+
 const copyButton = document.querySelector('#copy-code');
 if (copyButton) copyButton.addEventListener('click', async () => {
   const status = document.querySelector('#code-status');

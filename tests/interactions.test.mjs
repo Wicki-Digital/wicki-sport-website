@@ -14,10 +14,10 @@ function element(extra = {}) {
     classList: { add: key => classes.add(key), toggle: (key, state) => state ? classes.add(key) : classes.delete(key) },
     focus() { this.focused = true; }, querySelectorAll: () => [], ...extra };
 }
-function start(selectors = {}, groups = {}, page = 'rezepte', hash = '') {
+function start(selectors = {}, groups = {}, page = 'rezepte', hash = '', globals = {}) {
   const document = element({ documentElement: element(), body: { dataset: { page } }, querySelector: selector => selectors[selector] || null, querySelectorAll: selector => groups[selector] || [] });
   const window = element({ innerWidth: 390, location: { hash, replace(url) { this.destination = url; } } });
-  runInNewContext(script, { document, window, navigator: {}, Date });
+  runInNewContext(script, { document, window, navigator: {}, Date, ...globals });
   return { document, window };
 }
 test('Search handles accents, multiple words, no results and reset', () => {
@@ -53,4 +53,34 @@ test('Menu opens, closes with Escape and restores focus; legacy sections redirec
 });
 test('Pages without recipe controls or partner code initialise without exceptions', () => {
   assert.doesNotThrow(() => start({}, {}, 'datenschutz'));
+});
+
+test('Swiss booking dates switch the announcement and all prices on open pages', () => {
+  let now = Date.parse('2026-12-25T22:59:59.999Z');
+  let next;
+  const banner = element({ hidden: true });
+  const upcoming = element(), sale = element({ hidden: true }), normal = element();
+  const { window, document } = start({ '[data-new-year]': banner }, {
+    '[data-upcoming]': [upcoming], '[data-active]': [sale], '[data-regular]': [normal]
+  }, 'coaching', '', {
+    Date: class extends Date { static now() { return now; } },
+    setTimeout(fn, delay) { next = { fn, delay }; },
+    clearTimeout() { next = null; }
+  });
+  const visible = () => [banner, upcoming, sale, normal].map(node => !node.hidden);
+  assert.deepEqual(visible(), [true, true, false, true]);
+  assert.equal(next.delay, 1);
+  now += next.delay;
+  next.fn();
+  assert.deepEqual(visible(), [true, false, true, false]);
+  now = Date.parse('2027-01-10T22:59:59.999Z');
+  document.listeners.visibilitychange();
+  assert.deepEqual(visible(), [true, false, true, false]);
+  assert.equal(next.delay, 1);
+  now += next.delay;
+  next.fn();
+  assert.deepEqual(visible(), [false, false, false, true]);
+  assert.equal(next, null);
+  window.listeners.pageshow();
+  assert.deepEqual(visible(), [false, false, false, true]);
 });

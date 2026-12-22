@@ -7,6 +7,73 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+test('Customer login can go live and return to the invitation page without gating the planner', t => {
+  const root = mkdtempSync(resolve(tmpdir(), 'wicki-kundenlogin-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  cpSync(project, root, { recursive: true, filter: path => !path.split('/').includes('.git') });
+  const read = path => readFileSync(resolve(root, path), 'utf8');
+  const build = (...args) => spawnSync(process.execPath, ['scripts/build.mjs', ...args], { cwd: root, encoding: 'utf8' });
+  const checkBuild = (url, ...args) => {
+    const result = build(...args);
+    assert.equal(result.status, 0, result.stderr);
+    const pages = JSON.parse(read('scripts/generated-files.json')).filter(path => path.endsWith('.html'));
+    assert.ok(pages.includes('kundenlogin/index.html'), 'Bookmarks need a permanent access page.');
+    for (const path of pages) {
+      const html = read(path);
+      for (const nav of ['id="main-nav"', 'class="footer-nav"']) {
+        const links = html.match(new RegExp('<nav ' + nav + '.*?</nav>', 's'))[0];
+        assert.ok(links.includes('href="' + url + '"') && links.includes('Kundenlogin'), path + ' ' + nav);
+      }
+      if (url === '/kundenlogin/') assert.ok(!html.includes('app.wickisport.ch'), path);
+    }
+    const main = path => read(path + '/index.html').match(/<main\b.*?<\/main>/s)[0];
+    assert.ok(main('coaching').includes('href="' + url + '"'));
+    if (url.startsWith('https:')) assert.ok(main('datenschutz').includes('href="' + url + 'datenschutz/"'));
+    assert.match(main('trainingsplan'), /<form [^>]*id="planner-form"/);
+    const access = main('kundenlogin');
+    assert.doesNotMatch(access, /<form\b|<input\b/);
+    assert.match(access, /href="(?:mailto:matthias@wickisport\.ch|\/coaching\/#kontakt)/);
+    assert.match(access, /href="\/trainingsplan\/"/);
+    if (url === '/kundenlogin/') {
+      assert.match(access, /Einladung/i);
+      assert.match(access, /\bbald\b|in Vorbereitung|noch nicht/i);
+    } else {
+      assert.ok(access.includes('href="' + url + '"'), 'People with a bookmark can open the app.');
+      assert.doesNotMatch(access, /\bbald\b|in Vorbereitung|noch nicht/i);
+    }
+  };
+  checkBuild('/kundenlogin/', '--kundenlogin=vorschau');
+  checkBuild('https://app.wickisport.ch/', '--kundenlogin=live');
+  checkBuild('https://app.wickisport.ch/');
+  checkBuild('/kundenlogin/', '--kundenlogin=vorschau');
+  assert.notEqual(build('--kundenlogin=https://example.org/').status, 0);
+  checkBuild('/kundenlogin/');
+});
+
+test('The five offers and the minimum term show regular and New Year prices', () => {
+  const read = path => readFileSync(resolve(project, path), 'utf8');
+  const page = read('coaching/index.html');
+  assert.match(read('index.html'), /href="\/coaching\/#preise" data-new-year hidden/);
+  assert.match(page, /id="preise"/);
+  assert.match(page, /26\. Dezember 2026 bis und mit 10\. Januar 2027/);
+  assert.match(page, /ersten drei Monate/);
+  assert.match(page, /ab dem vierten Monat wieder CHF 189\.–/);
+  const rows = [...page.matchAll(/<article class="price-row">([\s\S]+?)<\/article>/g)].map(m => m[1]);
+  assert.equal(rows.length, 5);
+  const amounts = rows.map(row => [
+    row.match(/<h2>(.*?)<\/h2>/)[1],
+    ...Array.from(row.matchAll(/<strong data-regular>CHF (.*?)<\/strong>/g), match => match[1]),
+    ...Array.from(row.matchAll(/Aktionspreis <\/span>CHF (.*?)<\/strong>/g), match => match[1])
+  ]);
+  assert.deepEqual(amounts, [
+    ['Trainingsplan', '99.–', '84.15'],
+    ['Ernährungsplan', '119.–', '101.15'],
+    ['Training &amp; Ernährung', '179.–', '152.15'],
+    ['Personal Training', '80.–', '68.–'],
+    ['Komplettcoaching', '189.–', '567.–', '160.65', '481.95']
+  ]);
+});
+
 test('The generated training planner is discoverable and loads its own assets', t => {
   const root = mkdtempSync(resolve(tmpdir(), 'wicki-trainingsplan-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
