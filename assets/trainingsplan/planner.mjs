@@ -18,11 +18,15 @@ const element = (id) => document.getElementById(id);
 const form = element('planner-form');
 const submit = form.querySelector('button[type="submit"]');
 const result = element('planner-result');
+const overview = element('planner-overview');
+const emptyOverview = overview.textContent;
 const calendarDays = element('planner-calendar-days');
 const calendarStatus = element('planner-calendar-status');
 const saveStatus = element('planner-save-status');
 const previous = element('planner-previous');
 const next = element('planner-next');
+const reset = element('planner-reset');
+const restore = element('planner-restore');
 const forget = element('planner-forget');
 const error = element('planner-error');
 
@@ -147,7 +151,7 @@ function alternativeFor(slot, day, index) {
       const week = plan.weeks[selectedWeek];
       week.days[week.days.indexOf(day)] = updatedDay;
       renderDay(index);
-      saveStatus.textContent = 'Speichere deinen Plan erneut, um den Tausch auf diesem Gerät zu behalten.';
+      saveStatus.textContent = 'Speichere deinen Plan im Browser, um den Tausch zu behalten.';
       calendarStatus.textContent = `Übung ersetzt durch ${replacement.title}.`;
     } catch (failure) {
       status.hidden = false;
@@ -197,7 +201,7 @@ function renderDay(openIndex) {
 function renderCalendar() {
   const week = plan.weeks[selectedWeek];
   const { settings } = plan;
-  element('planner-overview').textContent = `${splits[settings.split].label} · ${settings.days.length} Trainingstage · bis ${settings.minutes} Min.`;
+  overview.textContent = `${splits[settings.split].label} · ${settings.days.length} Trainingstage · bis ${settings.minutes} Min.`;
   element('planner-week-label').textContent = `Woche ${week.index} von ${plan.weeks.length}`;
   element('planner-week-range').textContent = `${compactDate.format(new Date(week.start))} – ${compactDate.format(shiftDate(week.start, 6))}`;
   element('planner-week-note').textContent = week.note;
@@ -229,16 +233,90 @@ function renderCalendar() {
 
 function openPlan(newPlan) {
   plan = newPlan;
+  reset.hidden = false;
+  restore.hidden = true;
   selectedWeek = 0;
   selectedDay = plan.settings.days[0];
   renderCalendar();
+}
+
+function focusResult() {
+  element('planner-title').focus({ preventScroll: true });
+  result.scrollIntoView({ block: 'start' });
+}
+
+function showCopyActions(hasCopy) {
+  forget.hidden = !hasCopy;
+  restore.hidden = !hasCopy || !!plan;
+}
+
+function loadCopy() {
+  let saved;
+  try {
+    saved = localStorage.getItem(storageKey);
+  } catch {
+    saveStatus.textContent = 'Dieser Browser lässt keinen Zugriff auf gespeicherte Pläne zu. Du kannst trotzdem einen Plan erstellen.';
+    return;
+  }
+  showCopyActions(saved !== null);
+  if (saved === null) {
+    saveStatus.textContent = '';
+    return;
+  }
+  let savedPlan;
+  try {
+    savedPlan = restoreSavedPlan(JSON.parse(saved), exercises);
+  } catch {
+    // Malformed or incompatible copies must remain removable.
+  }
+  if (!savedPlan) {
+    restore.hidden = true;
+    saveStatus.textContent = 'Die gespeicherte Kopie lässt sich nicht öffnen. Du kannst sie löschen oder einen neuen Plan erstellen.';
+    return;
+  }
+  fillForm(savedPlan.settings);
+  showError('');
+  openPlan(savedPlan);
+  saveStatus.textContent = 'Gespeicherte Kopie aus diesem Browserprofil geöffnet.';
+}
+
+function resetView() {
+  let saved;
+  try {
+    saved = localStorage.getItem(storageKey);
+  } catch {
+    // If we cannot verify a saved copy, protect the open plan.
+  }
+  if (saved !== JSON.stringify(plan) && !window.confirm(
+    'Ansicht zurücksetzen? Du verlierst den ungespeicherten Stand. Eine gespeicherte Kopie bleibt erhalten.'
+  )) return;
+
+  plan = undefined;
+  form.reset();
+  form.elements.namedItem('start').value = nextMonday();
+  updateSplitHelp();
+  showError('');
+  reset.hidden = true;
+  element('planner-calendar').hidden = true;
+  element('planner-empty').hidden = false;
+  overview.textContent = emptyOverview;
+  calendarDays.replaceChildren();
+  calendarStatus.textContent = '';
+  for (const id of ['week-label', 'week-range', 'week-note', 'day-label', 'day-title', 'day-time', 'exercises', 'print-plan']) {
+    element(`planner-${id}`).replaceChildren();
+  }
+  showCopyActions(saved === undefined ? !forget.hidden : saved !== null);
+  focusResult();
+  saveStatus.textContent = forget.hidden
+    ? 'Ansicht und Einstellungen zurückgesetzt.'
+    : 'Ansicht und Einstellungen zurückgesetzt. Beim nächsten Besuch öffnet sich die gespeicherte Kopie wieder.';
 }
 
 function renderPrintPlan() {
   if (!plan) return;
   const target = element('planner-print-plan');
   const heading = node('h2', { text: 'Wicki Sport · Dein Trainingsplan', className: 'planner-print-title' });
-  target.replaceChildren(heading, node('p', { text: element('planner-overview').textContent }));
+  target.replaceChildren(heading, node('p', { text: overview.textContent }));
   for (const week of plan.weeks) {
     target.append(node('h2', { text: `Woche ${week.index} · ${compactDate.format(new Date(week.start))}` }),
       node('p', { text: week.note }));
@@ -269,9 +347,8 @@ form.addEventListener('submit', (event) => {
   try {
     openPlan(generatePlan(settingsFromForm(), exercises));
     showError('');
-    saveStatus.textContent = '';
-    element('planner-title').focus({ preventScroll: true });
-    result.scrollIntoView({ block: 'start' });
+    saveStatus.textContent = forget.hidden ? '' : 'Deine gespeicherte Kopie bleibt unverändert, bis du den neuen Plan speicherst.';
+    focusResult();
   } catch (failure) {
     showError(failure.message);
   }
@@ -287,41 +364,48 @@ function changeWeek(offset) {
 
 previous.addEventListener('click', () => changeWeek(-1));
 next.addEventListener('click', () => changeWeek(1));
+reset.addEventListener('click', resetView);
+restore.addEventListener('click', () => {
+  loadCopy();
+  focusResult();
+});
 element('planner-save').addEventListener('click', () => {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(plan));
-    forget.hidden = false;
-    saveStatus.textContent = 'Dein Plan ist in diesem Browser gespeichert.';
+    const current = JSON.stringify(plan);
+    const saved = localStorage.getItem(storageKey);
+    if (saved !== null && saved !== current && !window.confirm('Möchtest du die bisherige Kopie in diesem Browserprofil durch den offenen Plan ersetzen?')) return;
+    localStorage.setItem(storageKey, current);
+    showCopyActions(true);
+    saveStatus.textContent = 'Dein Plan ist in diesem Browserprofil gespeichert.';
   } catch {
     saveStatus.textContent = 'Dieser Browser konnte den Plan nicht speichern. Über «Drucken / PDF» kannst du ihn sichern.';
   }
 });
 forget.addEventListener('click', () => {
+  if (!window.confirm(plan
+    ? 'Gespeicherte Kopie aus diesem Browserprofil löschen? Der offene Plan bleibt sichtbar.'
+    : 'Gespeicherte Kopie aus diesem Browserprofil löschen? Du kannst sie danach nicht mehr öffnen.')) return;
   try {
     localStorage.removeItem(storageKey);
-    element('planner-save').focus();
-    forget.hidden = true;
-    saveStatus.textContent = 'Der gespeicherte Plan wurde von diesem Gerät gelöscht.';
+    showCopyActions(false);
+    if (plan) reset.focus();
+    else focusResult();
+    saveStatus.textContent = plan
+      ? 'Gespeicherte Kopie gelöscht. Der Plan ist noch sichtbar. Mit «Ansicht zurücksetzen» schliesst du ihn.'
+      : 'Gespeicherte Kopie aus diesem Browserprofil gelöscht.';
   } catch {
     saveStatus.textContent = 'Dieser Browser konnte den gespeicherten Plan nicht löschen.';
   }
+});
+window.addEventListener('storage', (event) => {
+  if (event.key !== storageKey && event.key !== null) return;
+  showCopyActions(event.newValue !== null);
+  saveStatus.textContent = 'Der Speicher für deinen Plan hat sich in einem anderen Tab geändert. Diese Ansicht bleibt unverändert.';
 });
 element('planner-print').addEventListener('click', () => window.print());
 window.addEventListener('beforeprint', renderPrintPlan);
 
 form.elements.namedItem('start').value = nextMonday();
 updateSplitHelp();
-let savedPlan;
-try {
-  const saved = localStorage.getItem(storageKey);
-  forget.hidden = !saved;
-  savedPlan = saved ? restoreSavedPlan(JSON.parse(saved), exercises) : null;
-} catch {
-  // Storage can be unavailable or contain an incompatible plan.
-}
-if (savedPlan) {
-  fillForm(savedPlan.settings);
-  openPlan(savedPlan);
-  saveStatus.textContent = 'Gespeicherten Plan von diesem Gerät geladen.';
-}
+loadCopy();
 submit.disabled = false;

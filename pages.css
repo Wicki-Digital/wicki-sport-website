@@ -273,3 +273,31 @@ input:focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
   .nutrition-comparison td{color:black}
   .recipe-without-photo{display:none}
 }
+
+/* Kontakt im sichtbaren Kopfbereich, Tastaturreihenfolge wie im Menü. */
+.header-chat{display:none}
+@media(max-width:1100px){
+  .header-chat{display:block;min-height:44px;margin-left:auto;padding:11px 16px;background:var(--bronze);color:#15120f;font-size:.85rem;font-weight:800;line-height:22px;text-align:center}
+  .header-chat:hover{background:#dab691}
+}
+@media(max-width:450px){
+  .site-header{gap:10px}
+  .header-chat{padding-inline:11px;font-size:.8rem}
+}
+@media(max-width:365px){.header-chat span{display:none}}
+.hero .actions{flex-wrap:wrap}
+.contact-privacy{border-top:1px solid var(--line);padding-top:18px;margin:20px 0 0;font-size:.9rem}
+.contact-privacy a,.profile-link{color:var(--bronze);text-decoration:underline;text-underline-offset:4px}
+.privacy .privacy-overview{font-size:1.09rem;color:var(--text);max-width:67ch}
+.privacy-nav{display:flex;flex-wrap:wrap;gap:0 24px;border-block:1px solid var(--line);padding-block:8px}
+.privacy-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;font-weight:700}
+.privacy h2:target{color:var(--bronze)}
+.privacy p strong{color:var(--text)}
+.privacy a:hover,.contact-privacy a:hover,.profile-link:hover{color:var(--text)}
+.privacy p:last-of-type{margin-bottom:32px}
+.privacy .eyebrow{font-size:.78rem!important}
+@media(max-width:650px){.privacy{padding-top:34px}.privacy-nav{gap:0 16px}}
+@media(min-width:761px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1360px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.category-card{padding:24px}}
+/* Previous inline image sizing, now compatible with the style policy. */
+img.recipe-contain{object-fit:contain}

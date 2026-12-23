@@ -15,13 +15,14 @@ Domain und E-Mail: Infomaniak. Website: GitHub Pages.
 | Kundenlogin und Einladung | `/kundenlogin/` |
 | Trainingsplaner | `/trainingsplan/` |
 | Wissen | `/wissen/` |
+| Snacks | `/rezepte/snacks/` |
 | Alle Rezepte | `/rezepte/` |
 | Low Carb | `/rezepte/low-carb/` |
 | Ketogen | `/rezepte/ketogen/` |
 | Allgemeine Diätrezepte | `/rezepte/allgemeine-diaetrezepte/` |
 | Impressum / Datenschutz | `/impressum/` und `/datenschutz/` |
 
-Die Rezeptkategorien sind vorbereitet. Zu Beginn sind noch keine Rezepte veröffentlicht. Die Sammlung zeigt bewusst einen verständlichen Leerzustand.
+Die Rezeptübersicht und die Startseite zeigen alle vier Kategorien. Mehrfachzuordnungen sind möglich.
 
 ## Änderungen mit Codex
 
@@ -75,7 +76,7 @@ Nach der Veröffentlichung der Website öffnest du die Übung in einem generiert
 2. `slug` setzen, zum Beispiel `vanillecreme`. Der Slug bildet die Adresse `/rezepte/vanillecreme/`. Nur Kleinbuchstaben, Zahlen und Bindestriche; Kategorienamen sind reserviert.
 3. Titel, Beschreibung, Portionen, Vorbereitungs-, Koch-/Back- und Ruhe-/Kühlzeit ausfüllen. Zeiten in ganzen Minuten. Die Gesamtzeit enthält alle drei Zeitangaben.
 4. Zutaten mit Mengen und die Zubereitung als einzelne Schritte erfassen.
-5. Eine oder mehrere Kategorien wählen: `low-carb`, `ketogen`, `allgemeine-diaetrezepte`. Die Einordnung anhand der tatsächlichen Zutaten und Portionen prüfen. Der Generator bewertet die Ernährung nicht selbst.
+5. Eine oder mehrere Kategorien wählen: `low-carb`, `ketogen`, `allgemeine-diaetrezepte`, `snacks`. Die Einordnung anhand der tatsächlichen Zutaten und Portionen prüfen. Der Generator bewertet die Ernährung nicht selbst.
 6. Optional ein eigenes Foto unter `assets/recipes/` speichern. Im Rezept den Pfad ab `/assets/`, einen sachlichen Alternativtext und die tatsächliche Breite/Höhe eintragen. Ohne Foto erscheint eine neutrale Markenfläche.
 7. Optionale Hinweise unter `notes` ergänzen. Nährwerte nur mit nachvollziehbarer Berechnung eintragen.
 8. Bis zur Freigabe `status: "draft"` belassen. Für die Veröffentlichung `status: "published"` und das tatsächliche `datePublished` im Format `JJJJ-MM-TT` setzen.
@@ -121,9 +122,17 @@ Der Linkcheck prüft die erzeugten Seiten, Anker, Bilder, Canonical-URLs und Sit
 
 Vor dem Zusammenführen zusätzlich im Browser kontrollieren: Desktop und Mobilgerät, Navigation, Kontakt, Kategorieauswahl, ein neues Rezept, Suche und Druckansicht. Diese visuelle Kontrolle wird durch die automatischen Prüfungen nicht ersetzt.
 
+## Datenschutz und Sicherheit
+
+Die beiden Webschriften und ihre Lizenztexte liegen in `assets/fonts/`. Lade sie weiterhin lokal. Bei Änderungen an CSS oder JavaScript die Versionsangaben in `templates/layout.html` und für den Planer in `scripts/build.mjs` aktualisieren.
+
+Die Vorlage setzt die Content Security Policy und die Referrer-Regel früh im Kopfbereich. Verzichte auf Inline-Stile und Inline-Skripte. Nur der Planer darf den YouTube-Player nach bewusster Auswahl laden. Neue Einbindungen zuerst auf Datenflüsse und nötige Anpassungen der Datenschutzerklärung prüfen. HSTS, X-Content-Type-Options und frame-ancestors benötigen eine passende HTTP-Antwort des Hostings.
+
+Zum Prüfen ein frisches Browserprofil verwenden. Vor einer bewussten Auswahl sollen nur Zugriffe auf die eigene Domain stattfinden. Einen Beispielplan erstellen, speichern, neu laden, die lokale Kopie löschen und die Ansicht zurücksetzen. Preise, Menüsteuerung per Tab und Escape, Rezeptsuche und Bilder auf schmalen und breiten Bildschirmen prüfen.
+
 ## Bestehende Inhalte
 
-- Die Texte, Fotos, Fonts und Anbieterangaben stammen aus dem bisherigen Onepager.
+- Die Website verwendet das bisherige Bühnenfoto und die bestehenden Rezeptbilder.
 - Wissen verweist weiterhin auf bestehende Instagram-Themen; es werden keine Fachartikel vorgetäuscht.
 - Impressum und Datenschutz sind eigene, ohne JavaScript erreichbare Seiten. Ihr Inhalt wurde aus den bestehenden Dialogen übernommen.
 - Alte Abschnittslinks wie `/#matthias` werden mit JavaScript auf die neue Seite weitergeleitet. `/#kontakt` bleibt auf der Startseite vorhanden.
