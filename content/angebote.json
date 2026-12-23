@@ -10,15 +10,15 @@
     "name": "Ernährungsplan",
     "price": 119,
     "unit": "einmalig",
-    "summary": "Beispielmenüs, Portionen und Einkaufsliste",
-    "description": "Du erhältst Beispielmenüs mit Portionsangaben, eine Einkaufsliste und Ideen für Mahlzeiten unterwegs."
+    "summary": "Beispielmenüs, Portionen und Einkaufsliste. Nach 4–6 Wochen passe ich deinen Ernährungsplan einmal an.",
+    "description": "Du erhältst Beispielmenüs mit Portionsangaben, eine Einkaufsliste und Ideen für Mahlzeiten unterwegs. Nach 4–6 Wochen passe ich deinen Ernährungsplan einmal an."
   },
   {
     "name": "Training & Ernährung",
     "price": 179,
     "unit": "einmalig",
-    "summary": "Beide Pläne mit Besprechung nach zwei Wochen",
-    "description": "Ich stimme beide Pläne aufeinander ab. Nach zwei Wochen besprechen wir, was funktioniert und was ich anpassen soll."
+    "summary": "Beide Pläne und nach zwei Wochen ein Gespräch zum bisherigen Verlauf. Nach 4–6 Wochen passe ich deinen Ernährungsplan einmal an.",
+    "description": "Ich stimme beide Pläne aufeinander ab. In einem separaten Gespräch nach zwei Wochen schauen wir, wie du bisher mit beiden Plänen zurechtkommst. Nach 4–6 Wochen passe ich deinen Ernährungsplan einmal an."
   },
   {
     "name": "Personal Training",
