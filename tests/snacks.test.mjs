@@ -15,7 +15,7 @@ const schema = html => JSON.parse(html.match(/<script type="application\/ld\+jso
 test('New entries use the intended categories without replacing the two keto recipes', () => {
   const expected = {
     '': ['maple-protein-pancakes', 'mediterrane-rindhack-bowl', 'low-carb-erdbeer-vanille-cheesecake', article.slug, 'keto-lachs-zucchini-spaghetti', 'keto-vanille-protein-cups'],
-    'low-carb/': ['mediterrane-rindhack-bowl'],
+    'low-carb/': ['mediterrane-rindhack-bowl', 'low-carb-erdbeer-vanille-cheesecake', article.slug],
     'snacks/': ['low-carb-erdbeer-vanille-cheesecake', article.slug],
     'ketogen/': ['keto-lachs-zucchini-spaghetti', 'keto-vanille-protein-cups'],
     'allgemeine-diaetrezepte/': ['maple-protein-pancakes']
@@ -73,7 +73,8 @@ test('New image variants, SEO and Recipe schema are wired into existing template
     assert.equal(structured.nutrition.calories, `${r.nutritionPerServing.kcal} kcal`);
     assert.ok(html.includes('srcset="'));
     assert.ok(html.includes(r.imageSmall));
-    assert.ok(html.includes('object-fit:contain'));
+    assert.ok(html.includes('class="recipe-contain"'));
+    assert.match(read('pages.css'), /img\.recipe-contain\s*\{\s*object-fit:\s*contain/);
   }
   const css = read('pages.css');
   assert.match(css, /\.recipe-card-media\{[^}]*padding-top:75%/);

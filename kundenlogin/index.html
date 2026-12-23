@@ -2,6 +2,8 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b0b0b">
   <title>Kundenlogin fürs Coaching | Wicki Sport</title>
@@ -21,17 +23,20 @@
   <meta name="twitter:image" content="https://wickisport.ch/assets/wicki-stage.jpeg">
   <meta name="twitter:image:alt" content="Matthias Wicki bei einer Bodybuilding-Pose auf der Bühne">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230b0b0b'/%3E%3Ctext x='5' y='30' fill='%23c49a70' font-family='Arial' font-size='29' font-weight='bold'%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/pages.css?v=20261222-3">
-  <script src="/app.js?v=20261222-2" defer></script>
+  <link rel="preload" as="font" href="/assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/barlow-condensed-bold.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=20261223-1">
+  <link rel="stylesheet" href="/pages.css?v=20261223-1">
+  <script src="/app.js?v=20261223-1" defer></script>
 </head>
 <body data-page="kundenlogin">
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="Wicki Sport – Startseite"><span class="mark">W.</span><span>WICKI <small>SPORT</small></span></a>
+  <a class="header-chat" href="/coaching/#kontakt"><span>Gratis </span>Erstgespräch</a>
+  <button class="menu" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav" hidden><span aria-hidden="true">☰</span></button>
   <nav id="main-nav" aria-label="Hauptnavigation"><a href="/">Startseite</a><a href="/philosophie/">Philosophie</a><a href="/ueber-mich/">Über mich</a><a href="/coaching/">Coaching</a><a href="/preise/">Preise</a><a href="/trainingsplan/">Trainingsplan</a><a href="/wissen/">Wissen</a><a href="/rezepte/">Rezepte</a><a href="https://app.wickisport.ch/" class="login-link"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="2"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"></path></svg>Kundenlogin</a></nav>
   <a class="button small" href="/coaching/#kontakt">KONTAKT <span aria-hidden="true">↗</span></a>
-  <button class="menu" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav" hidden><span aria-hidden="true">☰</span></button>
 </header>
 <main id="main" tabindex="-1"><section class="page-intro"><nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Kundenlogin</span></nav><p class="eyebrow">WICKI SPORT / KUNDENLOGIN</p><h1>DEIN COACHING.<br><em>DEIN ZUGANG.</em></h1><p class="page-intro-text">Du hast deine Einladung von mir erhalten? Hier geht es zu deinem persönlichen Coaching.</p></section><div class="section login-actions">
 <a class="button" href="https://app.wickisport.ch/">ZUM KUNDENLOGIN <span aria-hidden="true">↗</span></a>

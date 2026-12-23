@@ -22,6 +22,9 @@ if (menu && nav) {
   document.addEventListener('click', event => {
     if (header && !header.contains(event.target)) setMenu(false);
   });
+  document.addEventListener('focusin', event => {
+    if (!header?.contains(event.target)) setMenu(false);
+  });
   window.addEventListener('resize', () => { if (window.innerWidth > 1100) setMenu(false); });
 }
 const year = document.querySelector('#year');

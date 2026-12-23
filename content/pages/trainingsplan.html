@@ -111,13 +111,24 @@
           </div>
           <div id="planner-exercises"></div>
         </section>
+        <p id="planner-storage-help" class="planner-help">
+          Dein gespeicherter Plan bleibt in diesem Browserprofil und öffnet sich beim nächsten Besuch.
+          Wer dasselbe Profil nutzt, kann ihn sehen.
+          <a href="/datenschutz/#trainingsplaner" target="_blank" rel="noopener">Datenschutz zum Trainingsplaner<span class="planner-sr"> (neuer Tab)</span> <span aria-hidden="true">↗</span></a>
+        </p>
         <div class="planner-result-actions">
-          <button type="button" class="button" id="planner-save">Auf diesem Gerät speichern</button>
+          <button type="button" class="button" id="planner-save" aria-describedby="planner-storage-help">Im Browser speichern</button>
           <button type="button" class="planner-control" id="planner-print">Drucken / PDF</button>
-          <button type="button" class="planner-link-button" id="planner-forget" hidden>Gespeicherten Plan löschen</button>
         </div>
-        <p id="planner-save-status" class="planner-help" role="status"></p>
       </div>
+      <div class="planner-copy-actions">
+        <button type="button" class="planner-link-button" id="planner-reset" aria-describedby="planner-reset-help" hidden>Ansicht zurücksetzen</button>
+        <button type="button" class="planner-control" id="planner-restore" hidden>Gespeicherte Kopie öffnen</button>
+        <button type="button" class="planner-link-button" id="planner-forget" aria-describedby="planner-forget-help" hidden>Gespeicherte Kopie löschen</button>
+      </div>
+      <span hidden id="planner-reset-help">Schliesst den offenen Plan und setzt das Formular zurück. Eine gespeicherte Kopie bleibt erhalten.</span>
+      <span hidden id="planner-forget-help">Löscht nur die Kopie in diesem Browserprofil. Ein offener Plan bleibt sichtbar.</span>
+      <p id="planner-save-status" class="planner-help" role="status" aria-atomic="true"></p>
       <p id="planner-calendar-status" class="planner-sr" role="status"></p>
     </section>
   </div>

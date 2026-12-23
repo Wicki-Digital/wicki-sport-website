@@ -36,7 +36,7 @@ const pages = [
   { key: 'start', path: '/', title: 'Wicki Sport | Training, Ernährung & Lifestyle Schweiz', description: 'Persönliches Coaching mit Matthias Wicki: Training, Ernährung und Gewohnheiten, die in deinen Alltag passen. Entdecke Wicki Sport.' },
   { key: 'philosophie', path: '/philosophie/', title: 'Meine Philosophie | Wicki Sport', heading: 'LANGFRISTIG DENKEN.<br><em>KONSEQUENT HANDELN.</em>', intro: 'Training, Ernährung und Lifestyle gehören zusammen. Ein guter Plan berücksichtigt alle drei.', description: 'Die Philosophie von Wicki Sport: individuelles Training, alltagstaugliche Ernährung und Routinen für langfristige Entwicklung.' },
   { key: 'ueber-mich', path: '/ueber-mich/', title: 'Über Matthias Wicki | Wicki Sport', heading: 'TRAINING GEHÖRT<br><em>ZU MEINEM LEBEN.</em>', intro: 'Lerne den Menschen hinter Wicki Sport und meinen Blick auf Training und Alltag kennen.', description: 'Matthias Wicki stellt sich vor: 16 Jahre Trainingserfahrung, Alltag als Polizist und der persönliche Ansatz hinter Wicki Sport.' },
-  { key: 'coaching', path: '/coaching/', title: 'Coaching – Angebote & Preise | Wicki Sport', heading: 'ANGEBOTE <em>&amp; PREISE</em>', intro: 'Du kannst mit einem einzelnen Plan starten oder dich bei Training und Ernährung regelmässig begleiten lassen.', description: 'Alle Preise für Trainingsplan, Ernährungsplan, Personal Training und Komplettcoaching mit Matthias Wicki. Vereinbare dein kostenloses Erstgespräch.' },
+  { key: 'coaching', path: '/coaching/', title: 'Coaching – Angebote & Preise | Wicki Sport', heading: 'PERSÖNLICHES <em>COACHING</em>', intro: 'Wir besprechen zuerst dein Ziel und deine Woche. Dann entscheiden wir, ob dir ein einzelner Plan hilft oder du dir regelmässige Begleitung wünschst.', description: 'Alle Preise für Trainingsplan, Ernährungsplan, Personal Training und Komplettcoaching mit Matthias Wicki. Vereinbare dein kostenloses Erstgespräch.' },
   { key: 'preise', path: '/preise/', title: 'Preisliste für Training und Ernährung | Wicki Sport', description: 'Alle fünf Angebote im Überblick, vom einzelnen Plan bis zum monatlichen Komplettcoaching mit persönlichem Kundenbereich und Coaching-App.' },
   {
     key: 'kundenlogin', path: loginPage, title: 'Kundenlogin fürs Coaching | Wicki Sport',
@@ -49,7 +49,7 @@ const pages = [
   {
     key: 'trainingsplan', path: '/trainingsplan/', title: 'Trainingsplan erstellen | Wicki Sport',
     description: 'Erstelle einen Krafttrainingsplan passend zu deinem Ziel, deinem Trainingsstand, deiner verfügbaren Zeit und deinem Equipment.',
-    stylesheet: '/assets/trainingsplan/planner.css', module: '/assets/trainingsplan/planner.mjs?v=20261212-3'
+    stylesheet: '/assets/trainingsplan/planner.css?v=20261223-1', module: '/assets/trainingsplan/planner.mjs?v=20261223-1'
   },
   { key: 'wissen', path: '/wissen/', title: 'Wissen zu Training, Ernährung & Regeneration | Wicki Sport', heading: 'VERSTEHEN,<br><em>WAS DU TUST.</em>', intro: 'Entdecke meine Themen und die weiterführenden Beiträge auf Instagram.', description: 'Themen rund um Muskelaufbau, Ernährung und Regeneration. Entdecke die Wissensbeiträge von Matthias Wicki auf Instagram.' },
   { key: 'impressum', path: '/impressum/', title: 'Impressum | Wicki Sport', heading: 'IMPRESSUM', description: 'Anbieterangaben und Kontakt zu Matthias Wicki, Wicki Sport, Bodenacker 24, 5619 Uezwil, Schweiz.' },
@@ -61,8 +61,8 @@ const urls = [];
 function heading(label, title, intro = '', parent = null) {
   return `<section class="page-intro"><nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-hidden="true">/</span>${parent ? `<a href="${parent.path}">${escape(parent.name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${escape(label)}</span></nav><p class="eyebrow">WICKI SPORT / ${escape(label.toUpperCase())}</p><h1>${title}</h1>${intro ? `<p class="page-intro-text">${escape(intro)}</p>` : ''}</section>`;
 }
-function categoryCards(includeSnacks = false) {
-  return `<div class="category-grid">${categories.filter(c => includeSnacks || c.slug !== 'snacks').map((c, i) => `<a class="category-card category-${c.slug}" href="/rezepte/${c.slug}/"><span class="category-index" aria-hidden="true">0${i + 1}</span><div><p class="eyebrow">${c.kicker}</p><h3>${c.name}</h3><p>${c.text}</p><span class="text-link">KATEGORIE ENTDECKEN ↗</span></div></a>`).join('')}</div>`;
+function categoryCards() {
+  return `<div class="category-grid">${categories.map((c, i) => `<a class="category-card category-${c.slug}" href="/rezepte/${c.slug}/"><span class="category-index" aria-hidden="true">0${i + 1}</span><div><p class="eyebrow">${c.kicker}</p><h3>${c.name}</h3><p>${c.text}</p><span class="text-link">KATEGORIE ENTDECKEN ↗</span></div></a>`).join('')}</div>`;
 }
 function newYearOffer(page) {
   const dates = '<time datetime="2026-12-26">26.12.2026</time> – <time datetime="2027-01-10">10.01.2027</time>';
@@ -121,11 +121,13 @@ function render(page, main, schema = null) {
     OG_TYPE: page.recipe ? 'article' : 'website',
     IMAGE_URL: site + (page.image || '/assets/wicki-stage.jpeg'),
     IMAGE_ALT: escape(page.imageAlt || 'Matthias Wicki bei einer Bodybuilding-Pose auf der Bühne'),
+    FRAME_SOURCE: page.key === 'trainingsplan' ? 'https://www.youtube-nocookie.com' : "'none'",
     PAGE_KEY: page.key, NAVIGATION: links.join(''), FOOTER_NAVIGATION: links.join(''),
     MAIN: main.replace('{{CATEGORY_CARDS}}', categoryCards())
       .replace('{{NEW_YEAR}}', newYearOffer(page.key))
       .replace('{{PRICE_SHEET}}', () => priceSheet(page.key === 'preise'))
-      .replace('{{APP_PRIVACY}}', loginLive ? `<h2>Coaching-App</h2><p>Für deinen persönlichen Kundenbereich gilt die <a href="${loginUrl}datenschutz/">Datenschutzerklärung der Coaching-App</a>.</p>` : '')
+      .replace('{{APP_PRIVACY_LINK}}', loginLive ? '<a href="#kundenbereich">Coaching-App</a>' : '')
+      .replace('{{APP_PRIVACY}}', loginLive ? `<h2 id="kundenbereich">Coaching-App</h2><p>Dein Kundenbereich ist von dieser Website getrennt. Die App verwendet technisch notwendige Cookies für den Zugang und den Schutz der Formulare. Wie die App mit deinem Konto, Trainingsdaten, freiwilligen Formbildern und Sicherungskopien umgeht, erklärt die <a href="${loginUrl}datenschutz/">Datenschutzerklärung der Coaching-App</a>.</p>` : '')
       .replace('{{KUNDENLOGIN_URL}}', loginUrl)
       .replace('{{KUNDENLOGIN_ACTION}}', loginLive ? `<a class="button" href="${loginUrl}">ZUM KUNDENLOGIN <span aria-hidden="true">↗</span></a>` : ''),
     PAGE_ASSETS: (page.stylesheet ? `\n  <link rel="stylesheet" href="${escape(page.stylesheet)}">` : '')
@@ -236,7 +238,7 @@ const categoryName = slug => categories.find(c => c.slug === slug).name;
 const formatNumber = number => new Intl.NumberFormat('de-CH', { maximumFractionDigits: 1 }).format(number);
 function recipeImage(r, hero = false, detail = false) {
   const responsive = r.imageSmall ? ` srcset="${escape(r.imageSmall)} ${r.imageSmallWidth}w, ${escape(r.image)} ${r.imageWidth}w" sizes="${hero || detail ? '(max-width: 760px) 88vw, 46vw' : '(max-width: 520px) 88vw, (max-width: 1100px) 43vw, 28vw'}"` : '';
-  return r.image ? `<img src="${escape(r.image)}"${responsive} width="${r.imageWidth}" height="${r.imageHeight}" alt="${escape(r.imageAlt)}"${r.imageFit === 'contain' ? ' style="object-fit:contain"' : ''} ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>` : `<div class="recipe-without-photo" aria-hidden="true"><span>W.</span><small>WICKI SPORT / REZEPTE</small></div>`;
+  return r.image ? `<img src="${escape(r.image)}"${responsive} width="${r.imageWidth}" height="${r.imageHeight}" alt="${escape(r.imageAlt)}"${r.imageFit === 'contain' ? ' class="recipe-contain"' : ''} ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>` : `<div class="recipe-without-photo" aria-hidden="true"><span>W.</span><small>WICKI SPORT / REZEPTE</small></div>`;
 }
 function recipeIngredients(r) {
   return r.ingredientGroups ? r.ingredientGroups.flatMap(group => group.ingredients) : r.ingredients;
@@ -257,12 +259,12 @@ function categoryNavigation(selected) {
 function recipeIndex(category = null) {
   const list = category ? recipes.filter(r => r.categories.includes(category.slug)) : recipes;
   const title = category ? category.name : 'Rezepte';
-  const intro = category ? category.text : 'Low Carb, ketogene Gerichte und allgemeine Diätrezepte. Eine Sammlung, die Schritt für Schritt wächst.';
+  const intro = category ? category.text : 'Hier findest du Low Carb, ketogene Gerichte, allgemeine Diätrezepte und Snacks. Du kannst nach Zutaten suchen oder eine Kategorie auswählen.';
   const main = heading(title, category ? escape(category.name.toUpperCase()) : 'DEINE KÜCHE.<br><em>DEINE REZEPTE.</em>', intro, category ? { path: '/rezepte/', name: 'Rezepte' } : null)
     + `<section class="section recipe-collection" aria-labelledby="collection-title">${categoryNavigation(category?.slug || '')}<div class="collection-heading"><h2 id="collection-title">${category ? 'REZEPTE IN DIESER KATEGORIE' : 'DIE REZEPTSAMMLUNG'}</h2><p class="recipe-count" data-recipe-count role="status" aria-live="polite">${list.length} ${list.length === 1 ? 'Rezept' : 'Rezepte'}</p></div>`
-    + (list.length ? `<form class="recipe-search" role="search" data-recipe-search hidden><label for="recipe-query">Rezepte oder Zutaten suchen${category ? ' – in dieser Kategorie' : ''}</label><div><input id="recipe-query" name="q" type="search" autocomplete="off" placeholder="Zum Beispiel: Poulet, Eier, Vanille" aria-controls="recipe-grid"><button type="reset" class="button button-outline">Zurücksetzen</button></div></form><div class="recipe-grid" id="recipe-grid">${list.map(recipeCard).join('')}</div><p class="search-empty" data-search-empty hidden>Kein passendes Rezept gefunden. Versuche einen anderen Suchbegriff${category ? ' oder wähle «Alle Rezepte»' : ''}.</p>`
+    + (list.length ? `<form class="recipe-search" role="search" data-recipe-search hidden><label for="recipe-query">Rezepte oder Zutaten suchen${category ? ' – in dieser Kategorie' : ''}</label><div><input id="recipe-query" name="q" type="search" autocomplete="off" placeholder="${category ? 'Rezept oder Zutat' : 'Zum Beispiel Skyr, Lachs oder Mandeln'}" aria-controls="recipe-grid"><button type="reset" class="button button-outline">Zurücksetzen</button></div></form><div class="recipe-grid" id="recipe-grid">${list.map(recipeCard).join('')}</div><p class="search-empty" data-search-empty hidden>Kein passendes Rezept gefunden. Versuche einen anderen Suchbegriff${category ? ' oder wähle «Alle Rezepte»' : ''}.</p>`
       : `<div class="collection-empty"><span class="empty-mark" aria-hidden="true">W.</span><div><p class="eyebrow">SCHRITT FÜR SCHRITT</p><h3>${category ? 'DAS ERSTE REZEPT FOLGT.' : 'HIER ENTSTEHT ETWAS GUTES.'}</h3><p>${category ? `Die Sammlung für ${escape(category.name)} wächst nach und nach. Sobald ein Rezept veröffentlicht ist, findest du es hier mit Zutaten und Zubereitung.` : 'Diese Sammlung wächst mit neuen Rezepten aus meiner Küche. Du findest hier künftig Zutaten, Zubereitung und praktische Hinweise für deinen Alltag.'}</p><a class="text-link" href="${category ? '/rezepte/' : '/coaching/#kontakt'}">${category ? 'ALLE KATEGORIEN ANSEHEN' : 'FRAGEN ZUR ERNÄHRUNG? SCHREIB MIR'} ↗</a></div></div>`)
-    + `</section>${category ? '' : `<section class="section category-overview" aria-labelledby="category-title"><p class="eyebrow">DEIN EINSTIEG</p><h2 id="category-title">DEINE KATEGORIEN.<br><em>DEINE AUSWAHL.</em></h2>${categoryCards(true)}</section>`}`;
+    + `</section>${category ? '' : `<section class="section category-overview" aria-labelledby="category-title"><p class="eyebrow">DEIN EINSTIEG</p><h2 id="category-title">DEINE KATEGORIEN.<br><em>DEINE AUSWAHL.</em></h2>${categoryCards()}</section>`}`;
   render({ key: 'rezepte', path: `/rezepte/${category ? category.slug + '/' : ''}`, title: `${title} | Wicki Sport`, description: intro }, main);
 }
 recipeIndex();

@@ -232,7 +232,11 @@
 .planner-alternative { margin-top: 0.85rem; display: grid; gap: 0.5rem; }
 .planner-alternative .planner-control { justify-self: start; padding-inline: 0.875rem; }
 
-.planner-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 1.25rem; }
+#planner-storage-help { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid #423c35; }
+.planner-result-actions, .planner-copy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+.planner-result-actions { margin-top: 0.75rem; }
+.planner-copy-actions button { margin-top: 0.5rem; }
+#planner-save-status:not(:empty) { color: var(--text); font-size: 0.875rem; }
 .planner-result-actions :is(.button, .planner-control) { min-height: 2.75rem; padding: 0.6rem 0.9rem; border-radius: 0.375rem; }
 .planner-link-button {
   min-height: 2.75rem;
@@ -245,7 +249,7 @@
   text-underline-offset: 3px;
 }
 .planner-coaching-link { margin: 1.35rem 0 0; font-size: 0.9375rem; }
-.planner-coaching-link a, .planner-video a { color: #e4bc94; text-decoration: underline; text-underline-offset: 3px; }
+.planner-coaching-link a, .planner-video a, #planner-storage-help a { color: #e4bc94; text-decoration: underline; text-underline-offset: 3px; }
 .planner-video { margin-block: 0.8rem; }
 .planner-video-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; font-size: 0.875rem; }
 .planner-video iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; margin-block: 0.75rem; border: 0; background: #080808; }
