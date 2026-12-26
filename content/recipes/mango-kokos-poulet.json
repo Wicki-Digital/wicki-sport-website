@@ -1,0 +1,50 @@
+{
+  "status": "published",
+  "slug": "mango-kokos-poulet",
+  "title": "Poulet in Mango-Kokos-Sauce mit frischem Ingwer und Reis",
+  "description": "Reife Mango und Kokosmilch machen die Sauce sämig. Frischer Ingwer gibt den zarten Pouletstücken eine leichte Schärfe, die gut zum milden Reis passt.",
+  "categories": ["kochen-mit-zeit"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 20,
+  "restMinutes": 0,
+  "image": "/assets/mango-kokos-poulet.webp",
+  "imageSmall": "/assets/mango-kokos-poulet-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Pouletstücke in goldgelber Mango-Kokos-Sauce neben weissem Reis",
+  "ingredients": [
+    "180 g Pouletbrust ohne Haut, roh",
+    "90 g weisser Reis, trocken gewogen",
+    "100 g Mangofruchtfleisch, roh",
+    "60 g Kokosmilch",
+    "3 g frischer Ingwer, roh",
+    "25 g Zwiebel, roh",
+    "5 g Rapsöl"
+  ],
+  "steps": [
+    "Hacke Zwiebel und Ingwer fein. Püriere das reife Mangofruchtfleisch und verrühre es mit der Kokosmilch.",
+    "Schneide die Pouletbrust auf einem separaten Brett in gleich grosse Würfel von etwa 2 cm.",
+    "Gare den Reis nach Packungsangabe in Wasser. Bereite das Poulet zu, während der Reis kocht.",
+    "Erwärme das Rapsöl in einer beschichteten Pfanne. Dünste Zwiebel und Ingwer darin an, bis die Zwiebel glasig ist.",
+    "Schiebe die Zwiebel und den Ingwer an den Pfannenrand. Brate die Pouletwürfel in der Mitte rundum an.",
+    "Gib die Mango-Kokos-Mischung dazu und rühre alles zusammen. Lass die Sauce bei kleiner Hitze sanft köcheln, bis das Poulet vollständig durchgegart ist. Schmecke mit Salz und Pfeffer ab.",
+    "Gib den Reis auf eine Tellerhälfte. Richte das Poulet mit reichlich Sauce daneben an, sodass du bei jedem Bissen etwas Reis durch die Sauce ziehen kannst."
+  ],
+  "wickiTipp": "Ich wähle eine Mango, die am Stielansatz duftet und auf leichten Druck nachgibt. Ist die Sauce zu dick, rühre ich löffelweise Wasser ein, bis sie die Pouletstücke gleichmässig umhüllt.",
+  "sportHinweis": "Die Pouletbrust liefert dir Protein, der Reis und die Mango steuern den grössten Teil der 88 g Kohlenhydrate pro Portion bei.",
+  "nutritionPerServing": {
+    "kcal": 762,
+    "protein": 53.3,
+    "carbs": 88,
+    "fat": 21.2,
+    "note": "Wiege den Reis vor dem Kochen trocken und die Pouletbrust roh ohne Haut. Für die Mango zählt nur das Fruchtfleisch."
+  },
+  "tags": ["Poulet", "Hähnchen", "Huhn", "Mango", "Kokosmilch", "Ingwer", "Reis"],
+  "seoTitle": "Poulet in Mango-Kokos-Sauce mit Reis | Wicki Sport",
+  "seoDescription": "Mit reifer Mango, Kokosmilch und frischem Ingwer kochst du eine sämige Sauce zu Poulet und Reis. Ein Rezept für eine Portion in rund 30 Minuten."
+}

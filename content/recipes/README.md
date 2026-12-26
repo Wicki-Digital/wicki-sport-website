@@ -4,7 +4,9 @@ Hier liegt pro Rezept eine JSON-Datei. Eine Vorlage und die Schritt-für-Schritt
 
 Nur Einträge mit `status: "published"` erzeugen öffentliche Rezeptseiten. Entwürfe gehören in einem öffentlichen Repository ebenfalls nicht mit vertraulichen Informationen in diese Dateien.
 
-Die bestehenden Kategorien sind `low-carb`, `ketogen`, `allgemeine-diaetrezepte` und `snacks`. Kategorie-URLs und Filter werden weiterhin zentral in `scripts/build.mjs` erzeugt.
+Die bestehenden Kategorien sind `low-carb`, `ketogen`, `allgemeine-diaetrezepte`, `snacks`, `sportkueche-fuer-jeden-tag` und `kochen-mit-zeit`. Kategorie-URLs und Filter werden weiterhin zentral in `scripts/build.mjs` erzeugt.
+
+Die Sportrezepte verwenden `wickiTipp` für den persönlichen Küchentipp, `sportHinweis` für die Einordnung der Mahlzeit und `imageCaption` für die Bildlegende. Die Suche berücksichtigt auch die Begriffe aus `tags`.
 
 Redaktionelle Sammlungen verwenden dieselbe Verwaltung mit `type: "article"`. Die Datei `low-carb-snacks-filmabend.json` zeigt das Format: eine Karte, eine Detailseite und `sections` mit eindeutigen Ankern, Zutaten, Schritten, Bildern und Nährwerttext. Die Abschnitte erzeugen keine eigenen Seiten. Solche Sammlungen erhalten `Article`- statt irreführender gemeinsamer `Recipe`-Daten.
 

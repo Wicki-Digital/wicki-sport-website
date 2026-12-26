@@ -16,13 +16,15 @@ Domain und E-Mail: Infomaniak. Website: GitHub Pages.
 | Trainingsplaner | `/trainingsplan/` |
 | Wissen | `/wissen/` |
 | Snacks | `/rezepte/snacks/` |
+| Sportküche für jeden Tag | `/rezepte/sportkueche-fuer-jeden-tag/` |
+| Kochen mit Zeit – Sportlicher Genuss | `/rezepte/kochen-mit-zeit/` |
 | Alle Rezepte | `/rezepte/` |
 | Low Carb | `/rezepte/low-carb/` |
 | Ketogen | `/rezepte/ketogen/` |
 | Allgemeine Diätrezepte | `/rezepte/allgemeine-diaetrezepte/` |
 | Impressum / Datenschutz | `/impressum/` und `/datenschutz/` |
 
-Die Rezeptübersicht und die Startseite zeigen alle vier Kategorien. Mehrfachzuordnungen sind möglich.
+Die Rezeptübersicht und die Startseite zeigen alle sechs Kategorien. Mehrfachzuordnungen sind möglich.
 
 ## Änderungen mit Codex
 
@@ -76,7 +78,7 @@ Nach der Veröffentlichung der Website öffnest du die Übung in einem generiert
 2. `slug` setzen, zum Beispiel `vanillecreme`. Der Slug bildet die Adresse `/rezepte/vanillecreme/`. Nur Kleinbuchstaben, Zahlen und Bindestriche; Kategorienamen sind reserviert.
 3. Titel, Beschreibung, Portionen, Vorbereitungs-, Koch-/Back- und Ruhe-/Kühlzeit ausfüllen. Zeiten in ganzen Minuten. Die Gesamtzeit enthält alle drei Zeitangaben.
 4. Zutaten mit Mengen und die Zubereitung als einzelne Schritte erfassen.
-5. Eine oder mehrere Kategorien wählen: `low-carb`, `ketogen`, `allgemeine-diaetrezepte`, `snacks`. Die Einordnung anhand der tatsächlichen Zutaten und Portionen prüfen. Der Generator bewertet die Ernährung nicht selbst.
+5. Eine oder mehrere Kategorien wählen: `low-carb`, `ketogen`, `allgemeine-diaetrezepte`, `snacks`, `sportkueche-fuer-jeden-tag`, `kochen-mit-zeit`. Die Einordnung anhand der tatsächlichen Zutaten und Portionen prüfen. Der Generator bewertet die Ernährung nicht selbst.
 6. Optional ein eigenes Foto unter `assets/recipes/` speichern. Im Rezept den Pfad ab `/assets/`, einen sachlichen Alternativtext und die tatsächliche Breite/Höhe eintragen. Ohne Foto erscheint eine neutrale Markenfläche.
 7. Optionale Hinweise unter `notes` ergänzen. Nährwerte nur mit nachvollziehbarer Berechnung eintragen.
 8. Bis zur Freigabe `status: "draft"` belassen. Für die Veröffentlichung `status: "published"` und das tatsächliche `datePublished` im Format `JJJJ-MM-TT` setzen.

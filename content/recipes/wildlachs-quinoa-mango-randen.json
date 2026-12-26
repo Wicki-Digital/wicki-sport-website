@@ -1,0 +1,47 @@
+{
+  "status": "published",
+  "slug": "wildlachs-quinoa-mango-randen",
+  "title": "Wildlachs auf Quinoa mit Mango und Randen",
+  "description": "Zum warmen Wildlachs gibt es lockere Quinoa, süsse Mango und erdige Randenwürfel. Aus einem Teil der Mango rührst du eine fruchtige Sauce.",
+  "categories": ["kochen-mit-zeit"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 20,
+  "restMinutes": 0,
+  "image": "/assets/wildlachs-quinoa-mango-randen.webp",
+  "imageSmall": "/assets/wildlachs-quinoa-mango-randen-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Wildlachsfilet auf Quinoa mit gelben Mangowürfeln, roten Randenwürfeln und Mangosauce",
+  "ingredients": [
+    "150 g Wildlachsfilet, roh",
+    "180 g Quinoa, gekocht gewogen",
+    "80 g Rande, gedämpft gewogen",
+    "80 g Mangofruchtfleisch, roh",
+    "10 g Olivenöl"
+  ],
+  "stepsIntro": "Die 30 Minuten gelten für eine bereits gedämpfte Rande. Falls du eine rohe Rande verwendest, dämpfe sie vorab und wiege anschliessend 80 g ab.",
+  "steps": [
+    "Schneide das Mangofruchtfleisch und die gedämpfte Rande getrennt in kleine Würfel. Stelle beides in je einer Schale bereit.",
+    "Spüle die Quinoa in einem feinen Sieb und gare sie nach Packungsangabe in Wasser. Wiege danach 180 g ab, lockere sie mit einer Gabel und lass sie lauwarm werden.",
+    "Zerdrücke während der Garzeit etwa die Hälfte der Mangowürfel mit einer Gabel. Rühre 5 g Olivenöl unter, bis du eine dickflüssige Sauce hast.",
+    "Tupfe den Wildlachs trocken. Erhitze die übrigen 5 g Olivenöl in einer Pfanne und brate das Filet bei mittlerer Hitze von beiden Seiten, bis es auch in der Mitte vollständig durchgegart ist. Würze nach Geschmack mit Salz und Pfeffer.",
+    "Verteile die lauwarme Quinoa auf einem Teller und setze das Filet darauf. Richte die Randen und die übrigen Mangowürfel getrennt daneben an. Löffle die Mangosauce über den Fisch."
+  ],
+  "wickiTipp": "Ich schneide zuerst die Mango und dann die Rande. Die Randenwürfel tupfe ich kurz mit Küchenpapier ab, damit ihr Saft beim Anrichten die Quinoa nicht gleich rosa färbt.",
+  "sportHinweis": "Wildlachs liefert dir Protein, während Quinoa und Mango den grössten Teil der Kohlenhydrate dieser Mahlzeit beisteuern.",
+  "nutritionPerServing": {
+    "kcal": 673,
+    "protein": 39.6,
+    "carbs": 53.8,
+    "fat": 31.7,
+    "note": "Die 180 g Quinoa beziehen sich auf das Kochgewicht, die 80 g Rande auf das Gewicht nach dem Dämpfen. Den Wildlachs wiegst du roh."
+  },
+  "tags": ["Wildlachs", "Lachs", "Fisch", "Quinoa", "Mango", "Randen", "Rande", "Rote Bete"],
+  "seoTitle": "Wildlachs mit Quinoa, Mango und Randen | Wicki Sport",
+  "seoDescription": "Wildlachs auf lauwarmer Quinoa mit Mangosauce und Randenwürfeln. Mit bereits gedämpfter Rande steht das Gericht in etwa 30 Minuten auf dem Tisch."
+}

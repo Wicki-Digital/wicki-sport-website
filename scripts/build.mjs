@@ -23,7 +23,9 @@ const categories = [
   { slug: 'low-carb', name: 'Low Carb', kicker: 'WENIGER KOHLENHYDRATE', text: 'Ideen für Mahlzeiten mit reduziertem Kohlenhydratanteil.' },
   { slug: 'ketogen', name: 'Ketogene Rezepte', kicker: 'BEWUSST ZUSAMMENSTELLEN', text: 'Rezepte mit sehr wenig Kohlenhydraten für eine ketogene Ernährung.' },
   { slug: 'allgemeine-diaetrezepte', name: 'Allgemeine Diätrezepte', kicker: 'ABWECHSLUNG IM ALLTAG', text: 'Vielseitige Rezeptideen für eine bewusste, planbare Ernährung.' },
-  { slug: 'snacks', name: 'Snacks', kicker: 'KLEINE GENUSSMOMENTE', text: 'Süsse und salzige Snack-Ideen, Desserts und Inspiration für deinen Filmabend.' }
+  { slug: 'snacks', name: 'Snacks', kicker: 'KLEINE GENUSSMOMENTE', text: 'Süsse und salzige Snack-Ideen, Desserts und Inspiration für deinen Filmabend.' },
+  { slug: 'sportkueche-fuer-jeden-tag', name: 'Sportküche für jeden Tag', kicker: 'EINFACH VORBEREITET', text: 'Vom Ofenpoulet bis zur Linsen-Quinoa-Bowl findest du hier einfache Gerichte mit wenigen Zutaten und meinen Tipps zum Vorkochen.' },
+  { slug: 'kochen-mit-zeit', name: 'Kochen mit Zeit – Sportlicher Genuss', kicker: 'AUS MEINER KÜCHE', text: 'Wenn du dir gerne Zeit zum Kochen nimmst, probiere Wildlachs mit Mango und Randen oder Kürbis-Farfalle mit knusprigem Tofu. Ich zeige dir, wie du sie anrichtest.' }
 ];
 const navigation = [
   ['start', '/', 'Startseite'], ['philosophie', '/philosophie/', 'Philosophie'],
@@ -59,7 +61,7 @@ const template = read('templates/layout.html');
 const output = new Map();
 const urls = [];
 function heading(label, title, intro = '', parent = null) {
-  return `<section class="page-intro"><nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-hidden="true">/</span>${parent ? `<a href="${parent.path}">${escape(parent.name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${escape(label)}</span></nav><p class="eyebrow">WICKI SPORT / ${escape(label.toUpperCase())}</p><h1>${title}</h1>${intro ? `<p class="page-intro-text">${escape(intro)}</p>` : ''}</section>`;
+  return `<section class="page-intro"><nav class="breadcrumbs" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-hidden="true">/</span>${parent ? `<a href="${parent.path}">${escape(parent.name)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${escape(label)}</span></nav><p class="eyebrow">WICKI SPORT / ${escape((parent?.name || label).toUpperCase())}</p><h1>${title}</h1>${intro ? `<p class="page-intro-text">${escape(intro)}</p>` : ''}</section>`;
 }
 function categoryCards() {
   return `<div class="category-grid">${categories.map((c, i) => `<a class="category-card category-${c.slug}" href="/rezepte/${c.slug}/"><span class="category-index" aria-hidden="true">0${i + 1}</span><div><p class="eyebrow">${c.kicker}</p><h3>${c.name}</h3><p>${c.text}</p><span class="text-link">KATEGORIE ENTDECKEN ↗</span></div></a>`).join('')}</div>`;
@@ -166,7 +168,7 @@ function validateRecipe(recipe, filename) {
   check(['draft', 'published'].includes(recipe.status), 'status muss draft oder published sein.');
   check(typeof recipe.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(recipe.slug) && !reserved.has(recipe.slug), 'Einen eindeutigen, gültigen slug verwenden.');
   if (recipe.status === 'draft') return;
-  for (const key of ['seoTitle', 'seoDescription', 'servingsLabel', 'totalTimeLabel', 'restTimeLabel']) if (recipe[key] !== undefined) check(nonempty(recipe[key]), `${key} muss nicht leerer Text sein.`);
+  for (const key of ['seoTitle', 'seoDescription', 'servingsLabel', 'totalTimeLabel', 'restTimeLabel', 'wickiTipp', 'sportHinweis', 'imageCaption']) if (recipe[key] !== undefined) check(nonempty(recipe[key]), `${key} muss nicht leerer Text sein.`);
   if (recipe.imageFit !== undefined) check(['cover', 'contain'].includes(recipe.imageFit), 'imageFit muss cover oder contain sein.');
   for (const key of ['title', 'description']) check(nonempty(recipe[key]), `${key} fehlt.`);
   check(Array.isArray(recipe.categories) && recipe.categories.length > 0 && recipe.categories.every(x => reserved.has(x)), 'Mindestens eine bekannte Kategorie wählen.');
@@ -248,7 +250,9 @@ function recipeIngredientList(r) {
   return r.ingredientGroups ? r.ingredientGroups.map(group => `<h3 class="ingredient-group-title">${escape(group.title)}</h3>${list(group.ingredients)}`).join('') : list(r.ingredients);
 }
 function recipeCard(r) {
-  const search = [r.title, r.description, ...(recipeIngredients(r) || r.sections.flatMap(s => [s.title, ...s.ingredients])), ...r.categories.map(categoryName)].join(' ');
+  const terms = [r.title, r.description, ...(r.tags || []), ...(recipeIngredients(r) || r.sections.flatMap(s => [s.title, ...s.ingredients])), ...r.categories.map(categoryName)];
+  if (terms.some(term => /zucchini|zucchetti/i.test(term))) terms.push('Zucchetti', 'Zucchini');
+  const search = terms.join(' ');
   const meta = r.type === 'article' ? escape(r.cardMeta) : `${escape(r.totalTimeLabel || `${totalMinutes(r)} Min.`)} gesamt <span aria-hidden="true">·</span> ${escape(r.servingsLabel || `${r.servings} ${r.servings === 1 ? 'Portion' : 'Portionen'}`)}`;
   return `<article class="recipe-card" data-recipe-card data-search="${escape(search)}"><a href="/rezepte/${r.slug}/" class="recipe-card-link"><div class="recipe-card-media">${recipeImage(r)}</div><div class="recipe-card-body"><p class="recipe-category">${r.categories.map(categoryName).map(escape).join(' · ')}</p><h3>${escape(r.title)}</h3><p>${escape(r.description)}</p><p class="recipe-meta">${meta}</p><span class="text-link">${r.type === 'article' ? 'BEITRAG' : 'REZEPT'} ANSEHEN ↗</span></div></a></article>`;
 }
@@ -259,13 +263,18 @@ function categoryNavigation(selected) {
 function recipeIndex(category = null) {
   const list = category ? recipes.filter(r => r.categories.includes(category.slug)) : recipes;
   const title = category ? category.name : 'Rezepte';
-  const intro = category ? category.text : 'Hier findest du Low Carb, ketogene Gerichte, allgemeine Diätrezepte und Snacks. Du kannst nach Zutaten suchen oder eine Kategorie auswählen.';
+  const intro = category ? category.text : 'Entdecke meine Sportküche für jeden Tag, Gerichte zum Geniessen, Low Carb, ketogene Rezepte und Snacks. Suche nach Zutaten oder wähle eine Kategorie.';
   const main = heading(title, category ? escape(category.name.toUpperCase()) : 'DEINE KÜCHE.<br><em>DEINE REZEPTE.</em>', intro, category ? { path: '/rezepte/', name: 'Rezepte' } : null)
     + `<section class="section recipe-collection" aria-labelledby="collection-title">${categoryNavigation(category?.slug || '')}<div class="collection-heading"><h2 id="collection-title">${category ? 'REZEPTE IN DIESER KATEGORIE' : 'DIE REZEPTSAMMLUNG'}</h2><p class="recipe-count" data-recipe-count role="status" aria-live="polite">${list.length} ${list.length === 1 ? 'Rezept' : 'Rezepte'}</p></div>`
-    + (list.length ? `<form class="recipe-search" role="search" data-recipe-search hidden><label for="recipe-query">Rezepte oder Zutaten suchen${category ? ' – in dieser Kategorie' : ''}</label><div><input id="recipe-query" name="q" type="search" autocomplete="off" placeholder="${category ? 'Rezept oder Zutat' : 'Zum Beispiel Skyr, Lachs oder Mandeln'}" aria-controls="recipe-grid"><button type="reset" class="button button-outline">Zurücksetzen</button></div></form><div class="recipe-grid" id="recipe-grid">${list.map(recipeCard).join('')}</div><p class="search-empty" data-search-empty hidden>Kein passendes Rezept gefunden. Versuche einen anderen Suchbegriff${category ? ' oder wähle «Alle Rezepte»' : ''}.</p>`
+    + (list.length ? `<form class="recipe-search" role="search" data-recipe-search hidden><label for="recipe-query">Rezepte oder Zutaten suchen${category ? ' – in dieser Kategorie' : ''}</label><div><input id="recipe-query" name="q" type="search" autocomplete="off" placeholder="${category ? 'Rezept oder Zutat' : 'Zum Beispiel Skyr, Tofu oder Zucchetti'}" aria-controls="recipe-grid"><button type="reset" class="button button-outline">Zurücksetzen</button></div></form><div class="recipe-grid" id="recipe-grid">${list.map(recipeCard).join('')}</div><p class="search-empty" data-search-empty hidden>Kein passendes Rezept gefunden. Versuche einen anderen Suchbegriff${category ? ' oder wähle «Alle Rezepte»' : ''}.</p>`
       : `<div class="collection-empty"><span class="empty-mark" aria-hidden="true">W.</span><div><p class="eyebrow">SCHRITT FÜR SCHRITT</p><h3>${category ? 'DAS ERSTE REZEPT FOLGT.' : 'HIER ENTSTEHT ETWAS GUTES.'}</h3><p>${category ? `Die Sammlung für ${escape(category.name)} wächst nach und nach. Sobald ein Rezept veröffentlicht ist, findest du es hier mit Zutaten und Zubereitung.` : 'Diese Sammlung wächst mit neuen Rezepten aus meiner Küche. Du findest hier künftig Zutaten, Zubereitung und praktische Hinweise für deinen Alltag.'}</p><a class="text-link" href="${category ? '/rezepte/' : '/coaching/#kontakt'}">${category ? 'ALLE KATEGORIEN ANSEHEN' : 'FRAGEN ZUR ERNÄHRUNG? SCHREIB MIR'} ↗</a></div></div>`)
     + `</section>${category ? '' : `<section class="section category-overview" aria-labelledby="category-title"><p class="eyebrow">DEIN EINSTIEG</p><h2 id="category-title">DEINE KATEGORIEN.<br><em>DEINE AUSWAHL.</em></h2>${categoryCards()}</section>`}`;
-  render({ key: 'rezepte', path: `/rezepte/${category ? category.slug + '/' : ''}`, title: `${title} | Wicki Sport`, description: intro }, main);
+  const schema = list.length ? {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: title,
+    itemListElement: list.map((r, index) => ({ '@type': 'ListItem', position: index + 1, url: `${site}/rezepte/${r.slug}/` }))
+  } : null;
+  const cover = list.find(r => r.image);
+  render({ key: 'rezepte', path: `/rezepte/${category ? category.slug + '/' : ''}`, title: `${title} | Wicki Sport`, description: intro, image: cover?.image, imageAlt: cover?.imageAlt }, main, schema);
 }
 recipeIndex();
 categories.forEach(recipeIndex);
@@ -290,14 +299,21 @@ for (const r of recipes) {
   if (r.type === 'article') { renderArticle(r); continue; }
   const n = r.nutritionPerServing;
   const nutrition = n ? `<aside class="recipe-nutrition" aria-labelledby="nutrition-title"><h2 id="nutrition-title">NÄHRWERTE PRO PORTION</h2><p>Berechnete Näherungswerte für ${r.servings} ${r.servings === 1 ? 'Portion' : 'Portionen'} pro Rezept. Produkte und Portionsgrössen können die Werte verändern.</p><dl>${[['Energie', n.kcal, 'kcal'], ['Protein', n.protein, 'g'], ['Kohlenhydrate', n.carbs, 'g'], ['Fett', n.fat, 'g']].map(([label, value, unit]) => `<div><dt>${label}</dt><dd>${formatNumber(value)} ${unit}</dd></div>`).join('')}</dl><p class="nutrition-note">${escape(n.note)}</p></aside>` : '';
+  const notes = [
+    r.notes ? `<p>${escape(r.notes)}</p>` : '',
+    r.wickiTipp ? `<h3>Wicki Sport Tipp</h3><p>${escape(r.wickiTipp)}</p>` : '',
+    r.sportHinweis ? `<h3>Für deinen Sportalltag</h3><p>${escape(r.sportHinweis)}</p>` : ''
+  ].join('');
+  const caption = r.imageCaption ? `<p class="nutrition-note">${escape(r.imageCaption)}</p>` : '';
   const stepsIntro = r.stepsIntro ? `<p>${escape(r.stepsIntro)}</p>` : '';
-  const main = `<article class="recipe-detail">${heading(r.title, escape(r.title.toUpperCase()), r.description, { path: '/rezepte/', name: 'Rezepte' })}<div class="section recipe-body"><div class="recipe-detail-top"><div class="recipe-cover">${recipeImage(r, true)}</div><div class="recipe-facts"><p class="eyebrow">AUS DER WICKI-SPORT-KÜCHE</p><div class="recipe-categories">${r.categories.map(c => `<a href="/rezepte/${c}/">${categoryName(c)}</a>`).join('')}</div><dl><div><dt>Portionen</dt><dd>${escape(r.servingsLabel || r.servings)}</dd></div><div><dt>Vorbereitung</dt><dd>${r.prepMinutes} Min.</dd></div><div><dt>Koch-/Backzeit</dt><dd>${r.cookMinutes} Min.</dd></div>${r.restMinutes ? `<div><dt>Ruhe-/Kühlzeit</dt><dd>${escape(r.restTimeLabel || `${r.restMinutes} Min.`)}</dd></div>` : ''}<div><dt>Gesamtzeit</dt><dd>${escape(r.totalTimeLabel || `${totalMinutes(r)} Min.`)}</dd></div></dl><p>Von Matthias Wicki · <time datetime="${r.datePublished}">${new Intl.DateTimeFormat('de-CH', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(r.datePublished))}</time></p><button class="button button-outline" type="button" data-print hidden>REZEPT DRUCKEN</button></div></div><div class="recipe-instructions"><section aria-labelledby="ingredients-title"><p class="eyebrow">DAS BRAUCHST DU</p><h2 id="ingredients-title">ZUTATEN</h2>${recipeIngredientList(r)}</section><section aria-labelledby="steps-title"><p class="eyebrow">SCHRITT FÜR SCHRITT</p><h2 id="steps-title">ZUBEREITUNG</h2>${stepsIntro}<ol class="recipe-steps">${r.steps.map(s => `<li>${escape(s)}</li>`).join('')}</ol>${r.detailImage ? `<div class="recipe-cover recipe-detail-image">${recipeImage(r.detailImage, false, true)}</div>` : ''}</section></div>${r.notes ? `<aside class="recipe-notes"><h2>GUT ZU WISSEN</h2><p>${escape(r.notes)}</p></aside>` : ''}${renderNutritionComparison(r.nutritionComparison)}${nutrition}<a class="text-link" href="/rezepte/">← ZURÜCK ZU DEN REZEPTEN</a></div></article>`;
+  const main = `<article class="recipe-detail">${heading(r.title, escape(r.title.toUpperCase()), r.description, { path: '/rezepte/', name: 'Rezepte' })}<div class="section recipe-body"><div class="recipe-detail-top"><div class="recipe-cover">${recipeImage(r, true)}${caption}</div><div class="recipe-facts"><p class="eyebrow">AUS DER WICKI-SPORT-KÜCHE</p><div class="recipe-categories">${r.categories.map(c => `<a href="/rezepte/${c}/">${categoryName(c)}</a>`).join('')}</div><dl><div><dt>Portionen</dt><dd>${escape(r.servingsLabel || r.servings)}</dd></div><div><dt>Vorbereitung</dt><dd>${r.prepMinutes} Min.</dd></div><div><dt>Koch-/Backzeit</dt><dd>${r.cookMinutes} Min.</dd></div>${r.restMinutes ? `<div><dt>Ruhe-/Kühlzeit</dt><dd>${escape(r.restTimeLabel || `${r.restMinutes} Min.`)}</dd></div>` : ''}<div><dt>Gesamtzeit</dt><dd>${escape(r.totalTimeLabel || `${totalMinutes(r)} Min.`)}</dd></div></dl><p>Von Matthias Wicki · <time datetime="${r.datePublished}">${new Intl.DateTimeFormat('de-CH', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(r.datePublished))}</time></p><button class="button button-outline" type="button" data-print hidden>REZEPT DRUCKEN</button></div></div><div class="recipe-instructions"><section aria-labelledby="ingredients-title"><p class="eyebrow">DAS BRAUCHST DU</p><h2 id="ingredients-title">ZUTATEN</h2>${recipeIngredientList(r)}</section><section aria-labelledby="steps-title"><p class="eyebrow">SCHRITT FÜR SCHRITT</p><h2 id="steps-title">ZUBEREITUNG</h2>${stepsIntro}<ol class="recipe-steps">${r.steps.map(s => `<li>${escape(s)}</li>`).join('')}</ol>${r.detailImage ? `<div class="recipe-cover recipe-detail-image">${recipeImage(r.detailImage, false, true)}</div>` : ''}</section></div>${notes ? `<aside class="recipe-notes"><h2>GUT ZU WISSEN</h2>${notes}</aside>` : ''}${renderNutritionComparison(r.nutritionComparison)}${nutrition}<a class="text-link" href="/rezepte/">← ZURÜCK ZU DEN REZEPTEN</a></div></article>`;
   // Use only supplied recipe facts. No ratings, medical claims or invented nutrition.
   const schema = {
     '@context': 'https://schema.org', '@type': 'Recipe', name: r.title, description: r.description,
     author: { '@type': 'Person', name: 'Matthias Wicki' }, datePublished: r.datePublished,
     url: `${site}/rezepte/${r.slug}/`, recipeYield: r.servingsLabel || `${r.servings} Portion${r.servings === 1 ? '' : 'en'}`,
     prepTime: `PT${r.prepMinutes}M`, cookTime: `PT${r.cookMinutes}M`, totalTime: `PT${totalMinutes(r)}M`,
+    recipeCategory: r.categories.map(categoryName),
     recipeIngredient: recipeIngredients(r), recipeInstructions: r.steps.map(text => ({ '@type': 'HowToStep', text })),
     keywords: [...r.categories.map(categoryName), ...(r.tags || [])].join(', ')
   };

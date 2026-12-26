@@ -1,0 +1,45 @@
+{
+  "status": "published",
+  "slug": "rindsentrecote-suesskartoffelpueree",
+  "title": "Rindsentrecôte mit Süsskartoffelpüree und gebräunter Butter",
+  "description": "Die gebräunte Butter duftet nach gerösteten Nüssen. Ein paar Tropfen davon auf dem saftigen Entrecôte reichen, um die feine Süsse des Pürees hervorzuheben.",
+  "categories": ["kochen-mit-zeit"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "restMinutes": 0,
+  "image": "/assets/rindsentrecote-suesskartoffelpueree.webp",
+  "imageSmall": "/assets/rindsentrecote-suesskartoffelpueree-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Aufgeschnittenes Rindsentrecôte auf orangefarbenem Süsskartoffelpüree mit gebräunter Butter",
+  "ingredients": [
+    "150 g Rindsentrecôte, roh",
+    "250 g Süsskartoffel, geschält und roh gewogen",
+    "10 g Butter"
+  ],
+  "steps": [
+    "Schäle die Süsskartoffel und schneide 250 g davon in etwa 2 cm grosse Würfel. Tupfe das Entrecôte trocken.",
+    "Koche die Würfel in leicht gesalzenem Wasser in etwa 12–15 Minuten weich. Schöpfe vor dem Abgiessen etwas Kochwasser ab und lass die Würfel im warmen Topf kurz ausdampfen.",
+    "Während die Süsskartoffel kocht, schmilzt du die Butter in einem kleinen Pfännchen bei mittlerer Hitze. Schwenke es, bis sich am Boden goldbraune Pünktchen bilden und die Butter nussig duftet. Giess sie gleich in eine kleine Schale.",
+    "Brate das Entrecôte in einer heissen Pfanne ohne zusätzliches Fett von beiden Seiten kräftig an. Reduziere die Hitze, gare es je nach Dicke bis zum gewünschten Garpunkt und lass es auf einem Brett etwa 3 Minuten ruhen.",
+    "Stampfe in der Zwischenzeit die Süsskartoffel. Behalte ein wenig braune Butter zum Anrichten zurück und rühre den Rest ins Püree. Gib bei Bedarf löffelweise Kochwasser dazu und schmecke mit Salz und Pfeffer ab.",
+    "Streiche das Püree mit dem Löffel auf einem warmen Teller aus. Schneide das Entrecôte quer zur Faser in Scheiben, lege sie leicht überlappend aufs Püree und träufle die restliche Butter darüber."
+  ],
+  "wickiTipp": "Ich bräune die Butter in einem Pfännchen mit hellem Boden. So sehe ich unter dem Schaum sofort, wann die kleinen Milchbestandteile goldbraun sind.",
+  "sportHinweis": "Das Entrecôte liefert dir den grössten Teil der 38,9 g Protein pro Portion, die Süsskartoffel die Kohlenhydrate.",
+  "nutritionPerServing": {
+    "kcal": 477,
+    "protein": 38.9,
+    "carbs": 42.8,
+    "fat": 15.2,
+    "note": "Wiege das Entrecôte roh und die Süsskartoffel nach dem Schälen vor dem Kochen. Die 10 g Butter reichen für das Püree und zum Anrichten zusammen."
+  },
+  "tags": ["Rind", "Steak", "Entrecôte", "Süsskartoffeln", "Braune Butter", "Nussbutter"],
+  "seoTitle": "Rindsentrecôte mit Süsskartoffelpüree | Wicki Sport",
+  "seoDescription": "So brätst du ein Rindsentrecôte und servierst es auf Süsskartoffelpüree mit gebräunter Butter. Rezept für eine Portion in rund 35 Minuten."
+}
