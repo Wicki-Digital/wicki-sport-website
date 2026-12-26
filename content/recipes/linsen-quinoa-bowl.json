@@ -1,0 +1,49 @@
+{
+  "status": "published",
+  "slug": "linsen-quinoa-bowl",
+  "title": "Linsen-Quinoa-Bowl mit Feta und roter Peperoni",
+  "description": "Mit vorgekochten Linsen und Quinoa ist diese Bowl in zehn Minuten fertig. Knackige Peperoni, würziger Feta und frisches Zitronendressing runden sie ab.",
+  "categories": ["sportkueche-fuer-jeden-tag"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 0,
+  "restMinutes": 0,
+  "image": "/assets/linsen-quinoa-bowl.webp",
+  "imageSmall": "/assets/linsen-quinoa-bowl-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageFit": "cover",
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Bowl aus gekochten Linsen und Quinoa mit roten Peperoniwürfeln und zerbröseltem Feta",
+  "ingredients": [
+    "160 g geschälte Linsen, gekocht gewogen",
+    "140 g Quinoa, gekocht gewogen",
+    "80 g pasteurisierter Feta",
+    "100 g rote Peperoni, roh und entkernt",
+    "15 g Zitronensaft",
+    "5 g Olivenöl"
+  ],
+  "stepsIntro": "Die Bowl ist in 10 Minuten fertig, wenn Linsen und Quinoa schon gekocht sind. Kochst du beides frisch, plane dafür bei gleichzeitiger Zubereitung zusätzlich etwa 20–25 Minuten ein.",
+  "steps": [
+    "Falls du Linsen und Quinoa frisch zubereitest, spüle sie getrennt ab. Gare sie parallel in zwei Pfannen mit Wasser nach Packungsangabe und lass sie gut abtropfen.",
+    "Wiege nach dem Kochen 160 g Linsen und 140 g Quinoa ab und gib beides in eine Schüssel.",
+    "Schneide die entkernte Peperoni in kleine Würfel und mische sie unter die Linsen und die Quinoa.",
+    "Verrühre Zitronensaft und Olivenöl. Verteile das Dressing in der Schüssel und mische alles behutsam durch.",
+    "Brösele den Feta erst zum Schluss über die Bowl, damit die Stücke ganz bleiben."
+  ],
+  "wickiTipp": "Für unterwegs fülle ich das Zitronendressing in ein kleines Schraubglas. Kurz vor dem Essen schüttle ich es kräftig und gebe es über die vorbereitete Bowl.",
+  "sportHinweis": "Mit Linsen, Quinoa und Feta bekommst du in einer Bowl rund 36,6 g Protein und 60 g Kohlenhydrate.",
+  "nutritionPerServing": {
+    "kcal": 679,
+    "protein": 36.6,
+    "carbs": 60.0,
+    "fat": 28.3,
+    "note": "Die Mengen für Linsen und Quinoa sind Kochgewichte. Für eine Portion brauchst du nach dem Garen und Abtropfen 160 g Linsen und 140 g Quinoa."
+  },
+  "tags": ["Linsen", "Quinoa", "Bowl", "Feta", "Peperoni", "Paprika", "Vegetarisch", "Meal Prep"],
+  "seoTitle": "Linsen-Quinoa-Bowl mit Feta und Peperoni | Wicki Sport",
+  "seoDescription": "Mit gekochten Linsen und Quinoa ist die Bowl mit Peperoni, Feta und Zitronendressing in 10 Minuten fertig. Alle Mengen beziehen sich auf eine Portion."
+}

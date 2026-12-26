@@ -1,0 +1,49 @@
+{
+  "status": "published",
+  "slug": "rotes-linsen-dal",
+  "title": "Rotes Linsen-Dal mit Blattspinat, Ingwer und Reis",
+  "description": "Rote Linsen kochen zu einem cremigen Dal mit einer milden Ingwerschärfe. Der Spinat kommt erst zum Schluss dazu, die frische Petersilie direkt auf den Teller.",
+  "categories": ["kochen-mit-zeit"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "restMinutes": 0,
+  "image": "/assets/rotes-linsen-dal.webp",
+  "imageSmall": "/assets/rotes-linsen-dal-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Cremiges rotes Linsen-Dal mit Blattspinat und gehackter Petersilie neben weissem Reis",
+  "ingredients": [
+    "95 g geschälte rote Linsen, trocken gewogen",
+    "65 g weisser Reis, trocken gewogen",
+    "140 g frischer Blattspinat, roh",
+    "35 g Zwiebel, roh",
+    "3 g frischer Ingwer, roh",
+    "11 g Rapsöl",
+    "6 g Petersilie, frisch"
+  ],
+  "steps": [
+    "Spüle Reis und Linsen getrennt in einem feinen Sieb. Wasche den Blattspinat und die Petersilie. Hacke die Zwiebel und den Ingwer fein.",
+    "Erwärme das Rapsöl in einem Topf und dünste Zwiebel und Ingwer darin an, bis die Zwiebel glasig ist.",
+    "Gib die roten Linsen dazu und giesse so viel Wasser an, dass sie gut bedeckt sind. Lass sie bei kleiner Hitze etwa 15–20 Minuten sanft köcheln. Rühre gelegentlich um und gib etwas Wasser nach, falls die Linsen vor dem Weichwerden zu trocken werden.",
+    "Koche den Reis parallel in einem zweiten Topf nach Packungsangabe. Hacke die Petersilie kurz vor dem Servieren.",
+    "Wenn die Linsen weich sind, zerdrücke einen Teil mit dem Kochlöffel am Topfrand. Rühre den Blattspinat nach und nach unter und lass ihn kurz mitgaren, bis er zusammenfällt. Schmecke das Dal mit Salz und Pfeffer ab.",
+    "Gib den Reis auf eine Seite eines tiefen Tellers. Löffle das cremige Dal daneben und streue die frisch gehackte Petersilie darüber."
+  ],
+  "wickiTipp": "Ich ziehe den Kochlöffel einmal durch das Dal. Schliesst sich die Spur langsam, ist es für mich genau richtig. Bleibt sie offen, rühre ich noch einen Schluck heisses Wasser ein.",
+  "sportHinweis": "Mit Dal und Reis bekommst du 34,8 g pflanzliches Protein und 95 g Kohlenhydrate in einer Portion.",
+  "nutritionPerServing": {
+    "kcal": 690,
+    "protein": 34.8,
+    "carbs": 95,
+    "fat": 14.1,
+    "note": "Die Mengen für Linsen und Reis sind Trockengewichte vor dem Spülen und Kochen. Die 140 g Spinat wiegst du frisch und roh ab."
+  },
+  "tags": ["Dal", "Dahl", "Rote Linsen", "Blattspinat", "Spinat", "Ingwer", "Reis", "Vegan"],
+  "seoTitle": "Rotes Linsen-Dal mit Blattspinat und Reis | Wicki Sport",
+  "seoDescription": "Koche ein cremiges Dal aus roten Linsen mit Blattspinat und frischem Ingwer. Dazu gibt es Reis und Petersilie. Für eine Portion in rund 35 Minuten."
+}

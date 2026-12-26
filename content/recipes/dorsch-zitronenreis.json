@@ -1,0 +1,48 @@
+{
+  "status": "published",
+  "slug": "dorsch-zitronenreis",
+  "title": "Dorsch mit Zitronenreis und Erbsen",
+  "description": "Zarter Dorsch zerfällt unter der Gabel in saftige Stücke. Die süssen Erbsen passen besonders gut zum Reis mit Zitrone und Olivenöl.",
+  "categories": ["sportkueche-fuer-jeden-tag"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 5,
+  "cookMinutes": 20,
+  "restMinutes": 0,
+  "image": "/assets/dorsch-zitronenreis.webp",
+  "imageSmall": "/assets/dorsch-zitronenreis-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageFit": "cover",
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Gedämpftes Dorschfilet mit weissem Zitronenreis und grünen Erbsen",
+  "ingredients": [
+    "200 g Dorschfilet, roh",
+    "75 g weisser Reis, trocken",
+    "100 g grüne Erbsen, nach dem Dämpfen gewogen",
+    "10 g Olivenöl",
+    "15 g Zitronensaft"
+  ],
+  "stepsIntro": "Die 25 Minuten gelten mit bereits gedämpften Erbsen. Wiege davon 100 g ab.",
+  "steps": [
+    "Wiege den Reis trocken ab. Spüle ihn in einem Sieb und gare ihn nach Packungsangabe in Wasser.",
+    "Während der Reis kocht, füllst du eine zweite Pfanne mit wenig Wasser und setzt einen Dämpfeinsatz ein. Bringe das Wasser zum Sieden. Das Wasser soll den Fisch nicht berühren.",
+    "Lege den Dorsch in den Einsatz und dämpfe ihn bei geschlossenem Deckel je nach Dicke etwa 8–12 Minuten, bis er auch in der Mitte vollständig gar ist.",
+    "Verrühre Olivenöl und Zitronensaft. Hebe die gedämpften Erbsen unter den heissen Reis und lass sie zugedeckt kurz warm werden.",
+    "Mische die Hälfte des Zitronenöls unter den Erbsenreis. Richte den Dorsch dazu an und verteile das übrige Zitronenöl auf dem Fisch."
+  ],
+  "wickiTipp": "Wenn ich Erbsen für ein anderes Gericht dämpfe, lege ich gleich 100 g für den Zitronenreis beiseite. Ich stelle sie kühl und gebe sie am nächsten Tag direkt zum heissen Reis.",
+  "sportHinweis": "Der Dorsch liefert dir mageres Eiweiss, Reis und Erbsen ergänzen die Portion mit rund 71,4 g Kohlenhydraten.",
+  "nutritionPerServing": {
+    "kcal": 613,
+    "protein": 49.4,
+    "carbs": 71.4,
+    "fat": 12.7,
+    "note": "Die 200 g Dorsch beziehen sich auf das rohe Filet. Wiege 75 g Reis vor dem Kochen und 100 g Erbsen nach dem Dämpfen ab."
+  },
+  "tags": ["Dorsch", "Kabeljau", "Fisch", "Zitronenreis", "Erbsen", "Dämpfen"],
+  "seoTitle": "Dorsch mit Zitronenreis und Erbsen | Wicki Sport",
+  "seoDescription": "Dämpfe den Dorsch, während der Reis kocht. Mit vorbereiteten Erbsen und einem einfachen Zitronenöl steht das Gericht in ca. 25 Minuten auf dem Tisch."
+}

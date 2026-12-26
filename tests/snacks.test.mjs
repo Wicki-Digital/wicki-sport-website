@@ -12,22 +12,63 @@ const data = slug => JSON.parse(read(`content/recipes/${slug}.json`));
 const article = data('low-carb-snacks-filmabend');
 const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
 
-test('New entries use the intended categories without replacing the two keto recipes', () => {
+const sportCollections = {
+  'sportkueche-fuer-jeden-tag/': [
+    'ofenpoulet-zitronenkartoffeln', 'dorsch-zitronenreis', 'vollkornpasta-rindshack',
+    'kartoffeln-gurken-minz-quark', 'linsen-quinoa-bowl'
+  ],
+  'kochen-mit-zeit/': [
+    'rindsentrecote-suesskartoffelpueree', 'wildlachs-quinoa-mango-randen',
+    'mango-kokos-poulet', 'kuerbis-farfalle-tofu', 'rotes-linsen-dal'
+  ]
+};
+
+test('All 16 recipes appear once in the overview and in each intended category', () => {
   const expected = {
-    '': ['maple-protein-pancakes', 'mediterrane-rindhack-bowl', 'low-carb-erdbeer-vanille-cheesecake', article.slug, 'keto-lachs-zucchini-spaghetti', 'keto-vanille-protein-cups'],
+    ...sportCollections,
     'low-carb/': ['mediterrane-rindhack-bowl', 'low-carb-erdbeer-vanille-cheesecake', article.slug],
     'snacks/': ['low-carb-erdbeer-vanille-cheesecake', article.slug],
     'ketogen/': ['keto-lachs-zucchini-spaghetti', 'keto-vanille-protein-cups'],
     'allgemeine-diaetrezepte/': ['maple-protein-pancakes']
   };
+  expected[''] = [...new Set(Object.values(expected).flat())];
+  assert.equal(expected[''].length, 16);
   for (const [category, slugs] of Object.entries(expected)) {
     const html = read(`rezepte/${category}index.html`);
     const cards = [...html.matchAll(/<article class="recipe-card".*?<\/article>/gs)].map(x => x[0]);
     assert.equal(cards.length, slugs.length, category);
     for (const slug of slugs) assert.equal(cards.filter(x => x.includes(`href="/rezepte/${slug}/"`)).length, 1);
     const nav = html.match(/<nav class="recipe-categories".*?<\/nav>/s)[0];
-    assert.equal((nav.match(/href="\/rezepte\/snacks\/"/g) || []).length, 1);
+    const links = [...nav.matchAll(/href="\/rezepte\/([^"]*)"/g)].map(match => match[1]);
+    assert.deepEqual(links.sort(), Object.keys(expected).sort(), category);
     assert.ok(!/NaN|undefined/.test(html));
+  }
+});
+
+test('Sport recipes preserve source quantities, timing, nutrition, photos and tips', () => {
+  for (const slug of Object.values(sportCollections).flat()) {
+    const r = data(slug);
+    const html = read(`rezepte/${slug}/index.html`);
+    const recipe = schema(html);
+    const n = r.nutritionPerServing;
+    assert.equal(recipe['@type'], 'Recipe', slug);
+    assert.deepEqual(recipe.recipeIngredient, r.ingredients, slug);
+    assert.deepEqual(recipe.recipeInstructions.map(step => step.text), r.steps, slug);
+    assert.equal(recipe.prepTime, `PT${r.prepMinutes}M`, slug);
+    assert.equal(recipe.cookTime, `PT${r.cookMinutes}M`, slug);
+    assert.equal(recipe.totalTime, `PT${r.prepMinutes + r.cookMinutes + r.restMinutes}M`, slug);
+    assert.equal(recipe.nutrition.calories, `${n.kcal} kcal`, slug);
+    assert.equal(recipe.nutrition.proteinContent, `${n.protein} g`, slug);
+    assert.equal(recipe.nutrition.carbohydrateContent, `${n.carbs} g`, slug);
+    assert.equal(recipe.nutrition.fatContent, `${n.fat} g`, slug);
+    assert.equal(recipe.image, `https://wickisport.ch${r.image}`, slug);
+    for (const path of [r.image, r.imageSmall]) {
+      assert.ok(existsSync(resolve(root, path.slice(1))) && html.includes(path), path);
+    }
+    for (const field of ['imageAlt', 'wickiTipp', 'sportHinweis']) {
+      assert.ok(r[field] && html.includes(r[field]), `${slug}: ${field}`);
+    }
+    assert.match(html, /<button[^>]*\bdata-print\b/, slug);
   }
 });
 

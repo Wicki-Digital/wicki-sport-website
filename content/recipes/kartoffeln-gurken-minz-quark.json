@@ -1,0 +1,49 @@
+{
+  "status": "published",
+  "slug": "kartoffeln-gurken-minz-quark",
+  "title": "Warme Kartoffeln mit Gurken-Minz-Quark und Kürbiskernen",
+  "description": "Zu den warmen Kartoffeln gibt es kühlen Quark mit Gurke, frischer Minze und Zitrone. Geröstete Kürbiskerne sorgen für den knackigen Biss.",
+  "categories": ["sportkueche-fuer-jeden-tag"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 5,
+  "cookMinutes": 20,
+  "restMinutes": 0,
+  "image": "/assets/kartoffeln-gurken-minz-quark.webp",
+  "imageSmall": "/assets/kartoffeln-gurken-minz-quark-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageFit": "cover",
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Warme Kartoffelstücke mit Gurken-Minz-Quark und gerösteten Kürbiskernen",
+  "ingredients": [
+    "300 g Kartoffeln, geschält und roh",
+    "220 g Magerquark nature",
+    "100 g Gurke, roh",
+    "3 g frische Pfefferminze",
+    "10 g Zitronensaft",
+    "8 g Olivenöl",
+    "15 g Kürbiskerne"
+  ],
+  "steps": [
+    "Schneide die geschälten Kartoffeln in gleich grosse, etwa 2 cm breite Stücke. Gib sie in eine Pfanne, bedecke sie knapp mit Wasser und koche sie in etwa 15–20 Minuten weich.",
+    "Röste währenddessen die Kürbiskerne in einer trockenen Bratpfanne, bis sie duften. Gib sie zum Auskühlen auf einen Teller.",
+    "Raffle die Gurke grob und drücke sie mit den Händen leicht aus. Hacke die Pfefferminze fein.",
+    "Verrühre den Magerquark mit Zitronensaft und Minze. Hebe die Gurke unter.",
+    "Giesse das Kartoffelwasser ab und lass die Kartoffeln kurz ausdampfen. Beträufle sie noch warm mit Olivenöl und serviere sie mit dem Gurken-Minz-Quark. Streue die Kürbiskerne darüber."
+  ],
+  "wickiTipp": "Ich röste die Kürbiskerne gern im Voraus und packe sie nach dem Auskühlen separat ein. So bleiben sie auch in der Mittagspause knackig.",
+  "sportHinweis": "Mit Magerquark als Hauptproteinquelle und Kartoffeln als Kohlenhydratbeilage kommst du bei diesem vegetarischen Gericht auf rund 35,5 g Protein.",
+  "nutritionPerServing": {
+    "kcal": 543,
+    "protein": 35.5,
+    "carbs": 59.0,
+    "fat": 16.1,
+    "note": "Wiege die Kartoffeln geschält vor dem Kochen und die Gurke vor dem Raffeln und Ausdrücken ab. Das gesamte Olivenöl kommt über die Kartoffeln."
+  },
+  "tags": ["Kartoffeln", "Magerquark", "Gurke", "Minze", "Pfefferminze", "Kürbiskerne", "Vegetarisch"],
+  "seoTitle": "Kartoffeln mit Gurken-Minz-Quark und Kernen | Wicki Sport",
+  "seoDescription": "Warme Kartoffeln, kühler Gurkenquark mit Minze und knusprige Kürbiskerne. Ein vegetarisches Rezept für eine Person, fertig in rund 25 Minuten."
+}

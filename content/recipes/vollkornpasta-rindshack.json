@@ -1,0 +1,47 @@
+{
+  "status": "published",
+  "slug": "vollkornpasta-rindshack",
+  "title": "Vollkornpasta mit Rindshack, Tomaten und Champignons",
+  "description": "Frische Tomaten kochen mit gebratenen Champignons und Rindshack zu einer kräftigen Sauce ein. Ein Schuss Pastawasser macht sie schön sämig.",
+  "categories": ["sportkueche-fuer-jeden-tag"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 15,
+  "restMinutes": 0,
+  "image": "/assets/vollkornpasta-rindshack.webp",
+  "imageSmall": "/assets/vollkornpasta-rindshack-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageFit": "cover",
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Vollkornteigwaren mit krümelig gebratenem Rindshack, Tomaten und Champignons",
+  "ingredients": [
+    "85 g Vollkornteigwaren aus Weizen ohne Ei, trocken",
+    "120 g Rindshackfleisch, roh, ca. 14,6 % Fett",
+    "200 g Tomaten, roh",
+    "100 g Champignons, roh"
+  ],
+  "steps": [
+    "Setze das Pastawasser auf. Putze die Champignons und schneide sie in Scheiben. Würfle die Tomaten und fange den Saft mit auf.",
+    "Koche die Vollkornteigwaren nach Packungsangabe bissfest. Schöpfe vor dem Abgiessen eine kleine Tasse Kochwasser ab.",
+    "Erhitze parallel eine breite Bratpfanne. Gib das Hackfleisch ohne zusätzliches Öl hinein, zerteile es mit dem Kochlöffel und brate es krümelig und vollständig durch.",
+    "Gib die Champignons zum Fleisch und brate sie mit, bis die Ränder Farbe annehmen.",
+    "Rühre die Tomaten samt Saft ein. Lass die Sauce einige Minuten offen einkochen, bis die Tomaten zerfallen.",
+    "Gib die abgetropfte Pasta in die Pfanne. Schwenke sie mit einem Schuss Kochwasser in der Sauce, bis diese an den Teigwaren haftet."
+  ],
+  "wickiTipp": "Zum Vorkochen mache ich gleich die doppelte Menge Sauce und friere eine Hälfte ein. Die Pasta koche ich jeweils frisch und nehme etwas Kochwasser, um die aufgewärmte Sauce zu binden.",
+  "sportHinweis": "Das Rindshack liefert Protein, die Vollkornteigwaren bringen neben Kohlenhydraten auch Ballaststoffe auf deinen Teller.",
+  "nutritionPerServing": {
+    "kcal": 604,
+    "protein": 39.3,
+    "carbs": 59.2,
+    "fat": 20.5,
+    "note": "Die Angaben gelten für 85 g trockene Teigwaren und 120 g rohes Rindshack mit ca. 14,6 % Fett. Zum Braten reicht das Fett aus dem Fleisch."
+  },
+  "tags": ["Vollkornpasta", "Vollkornteigwaren", "Nudeln", "Rindhack", "Hackfleisch", "Tomaten", "Pilze"],
+  "seoTitle": "Vollkornpasta mit Rindshack und Champignons | Wicki Sport",
+  "seoDescription": "Vollkornpasta mit Rindshack, frischen Tomaten und Champignons in ca. 25 Minuten. So bindest du die Sauce mit Pastawasser und kannst sie auf Vorrat kochen."
+}

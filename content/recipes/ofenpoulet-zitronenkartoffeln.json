@@ -1,0 +1,47 @@
+{
+  "status": "published",
+  "slug": "ofenpoulet-zitronenkartoffeln",
+  "title": "Ofenpoulet mit Kartoffeln, Zucchetti und Zitrone",
+  "description": "Die Kartoffelwürfel rösten goldbraun, die Zucchetti behalten Biss. Ein Spritzer Zitrone bringt Frische zum saftigen Ofenpoulet.",
+  "categories": ["sportkueche-fuer-jeden-tag"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "restMinutes": 0,
+  "image": "/assets/ofenpoulet-zitronenkartoffeln.webp",
+  "imageSmall": "/assets/ofenpoulet-zitronenkartoffeln-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageFit": "cover",
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Aufgeschnittene Pouletbrust mit gerösteten Kartoffelwürfeln und Zucchetti aus dem Ofen",
+  "ingredients": [
+    "190 g Pouletbrust ohne Haut, roh",
+    "300 g Kartoffeln, geschält und roh",
+    "140 g Zucchetti, roh",
+    "15 g Olivenöl",
+    "10 g Zitronensaft"
+  ],
+  "steps": [
+    "Heize den Ofen auf 210 °C Ober- und Unterhitze vor. Schneide die geschälten Kartoffeln in etwa 1,5 cm grosse Würfel und die Zucchetti in dicke Halbmonde.",
+    "Mische die Kartoffeln mit 10 g Olivenöl, verteile sie in einer Lage auf einem mit Backpapier belegten Blech und röste sie 10 Minuten vor.",
+    "Lege die Pouletbrust in eine separate Ofenform. Ist sie an einem Ende sehr dick, schneide sie dort waagrecht ein und klappe sie auf. Schiebe die Form zum Kartoffelblech in den Ofen.",
+    "Wende die Kartoffeln nach weiteren 8 Minuten. Mische die Zucchetti mit den restlichen 5 g Öl und verteile sie zwischen den Kartoffeln. Röste das Gemüse noch etwa 12 Minuten.",
+    "Gare das Poulet je nach Dicke vollständig durch. Schneide es in Scheiben, richte es mit den Kartoffeln und Zucchetti an und träufle den Zitronensaft darüber."
+  ],
+  "wickiTipp": "Ich schneide die Zucchetti schon beim Vorbereiten und stelle sie separat bereit. So kann ich sie für die letzten 12 Minuten aufs Blech geben und sie bleiben bissfest.",
+  "sportHinweis": "Die Pouletbrust liefert dir den Grossteil der 54,5 g Protein, die Kartoffeln steuern die Kohlenhydrate bei.",
+  "nutritionPerServing": {
+    "kcal": 593,
+    "protein": 54.5,
+    "carbs": 49.6,
+    "fat": 17.6,
+    "note": "Wiege die Pouletbrust ohne Haut und die Kartoffeln nach dem Schälen jeweils roh. Die 15 g Olivenöl sind für das gesamte Gemüse gerechnet."
+  },
+  "tags": ["Poulet", "Hähnchenbrust", "Zucchetti", "Zucchini", "Ofenkartoffeln", "Zitrone"],
+  "seoTitle": "Ofenpoulet mit Kartoffeln und Zucchetti | Wicki Sport",
+  "seoDescription": "Ofenpoulet mit goldbraunen Kartoffeln, bissfesten Zucchetti und Zitrone. In rund 40 Minuten kochst du eine Portion mit ca. 54,5 g Protein."
+}

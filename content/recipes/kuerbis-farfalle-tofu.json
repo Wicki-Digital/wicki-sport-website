@@ -1,0 +1,50 @@
+{
+  "status": "published",
+  "slug": "kuerbis-farfalle-tofu",
+  "title": "Kürbis-Farfalle mit Salbei, knusprigem Tofu und Pinienkernen",
+  "description": "Die Kürbissauce mit frischem Salbei sammelt sich in den Falten der Farfalle. Goldbraune Tofuwürfel und geröstete Pinienkerne geben jedem Bissen etwas Knuspriges.",
+  "categories": ["kochen-mit-zeit"],
+  "datePublished": "2026-12-26",
+  "servings": 1,
+  "servingsLabel": "1 Portion",
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "restMinutes": 0,
+  "image": "/assets/kuerbis-farfalle-tofu.webp",
+  "imageSmall": "/assets/kuerbis-farfalle-tofu-640.webp",
+  "imageSmallWidth": 640,
+  "imageWidth": 1280,
+  "imageHeight": 960,
+  "imageCaption": "KI-generierter Serviervorschlag",
+  "imageAlt": "Farfalle in cremiger Kürbissauce mit Salbei, knusprigen Tofuwürfeln und gerösteten Pinienkernen",
+  "ingredients": [
+    "80 g Farfalle ohne Ei, trocken gewogen",
+    "165 g Kürbisfleisch, roh",
+    "14 g Pinienkerne",
+    "95 g fester Naturtofu, nach dem Braten ohne Fett gewogen",
+    "2 g frischer Salbei",
+    "2 g frischer Ingwer, roh",
+    "5 g Rapsöl"
+  ],
+  "steps": [
+    "Schneide den Kürbis in kleine Würfel, hacke den Ingwer fein und schneide den Salbei in Streifen. Tupfe den Naturtofu trocken und würfle ihn. Setze Wasser für die Farfalle auf.",
+    "Röste die Pinienkerne ohne Fett in einer beschichteten Pfanne. Gib sie auf einen Teller, sobald sie goldgelb sind.",
+    "Brate den Tofu in derselben Pfanne ohne Fett von mehreren Seiten knusprig. Wiege erst jetzt 95 g der gebratenen Würfel ab und stelle sie beiseite.",
+    "Koche die Farfalle in leicht gesalzenem Wasser nach Packungsangabe bissfest. Schöpfe vor dem Abgiessen eine Tasse Pastawasser ab.",
+    "Dünste währenddessen Kürbis und Ingwer in den 5 g Rapsöl an. Gib einen Schuss heisses Pastawasser dazu und lass die Kürbiswürfel zugedeckt weich garen.",
+    "Zerdrücke einen Teil des Kürbisses mit einer Gabel. Schwenke Salbei und Farfalle in der Sauce und gib bei Bedarf etwas Pastawasser dazu. Schmecke mit Salz und Pfeffer ab.",
+    "Richte die Farfalle in einem tiefen Teller an. Verteile erst unmittelbar vor dem Servieren die Tofuwürfel und Pinienkerne darüber, damit sie knusprig bleiben."
+  ],
+  "wickiTipp": "Ich lasse den Tofu anfangs in Ruhe braten. Sobald sich die erste Seite leicht vom Pfannenboden löst, wende ich die Würfel. So bekommen sie auch ohne Bratfett eine schöne Kruste.",
+  "sportHinweis": "Tofu und Farfalle tragen beide zum pflanzlichen Protein bei, und die Pasta liefert dir dazu Kohlenhydrate.",
+  "nutritionPerServing": {
+    "kcal": 631,
+    "protein": 31.4,
+    "carbs": 69.4,
+    "fat": 23.3,
+    "note": "Die 80 g Farfalle gelten vor dem Kochen. Beim Tofu zählen 95 g nach dem Braten ohne Fett. Die gesamten 5 g Rapsöl kommen in die Kürbissauce."
+  },
+  "tags": ["Kürbis", "Farfalle", "Pasta", "Teigwaren", "Tofu", "Salbei", "Pinienkerne", "Vegan"],
+  "seoTitle": "Kürbis-Farfalle mit knusprigem Tofu und Salbei | Wicki Sport",
+  "seoDescription": "So gelingt dir eine cremige Kürbissauce zu Farfalle mit Salbei, knusprigem Tofu und gerösteten Pinienkernen. Für eine Portion in etwa 35 Minuten."
+}
