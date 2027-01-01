@@ -317,3 +317,10 @@ img.recipe-contain{object-fit:contain}
 .hero-shade{background:linear-gradient(90deg,#080808 4%,#080808 38%,#080808b0 48%,#08080814 64%,transparent 78%),linear-gradient(0deg,#080808,transparent 20%)}
 @media(min-width:651px) and (max-width:1000px){.hero-shade{background:linear-gradient(90deg,#080808 4%,#080808ed 33%,#08080880 53%,transparent 78%),linear-gradient(0deg,#080808,transparent 24%)}}
 @media(max-width:650px){.hero-image{object-position:center 22%}.hero-shade{background:linear-gradient(0deg,#080808 0%,#080808 52%,transparent 76%)}}
+
+/* Aktionsseite /neujahr/ */
+.promo-prices-title{font-size:clamp(30px,6vw,64px);margin-bottom:22px}
+.promo-steps .path-card h3{font-size:clamp(26px,3vw,34px)}
+.promo-steps .path-card .number{color:var(--bronze)}
+.promo-ended{border-left:3px solid var(--bronze);padding-left:14px;max-width:520px}
+.contact-card .contact-email{margin-top:6px}

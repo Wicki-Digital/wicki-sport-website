@@ -55,8 +55,9 @@ test('Customer login can go live and return to the invitation page without gatin
 test('The banner and both home links open the dedicated price page without a fragment', () => {
   const read = path => readFileSync(resolve(project, path), 'utf8');
   const home = read('index.html').match(/<main\b.*?<\/main>/s)[0];
-  assert.match(home, /class="new-year-link" href="\/preise\/" data-new-year hidden/);
-  assert.equal((home.match(/href="\/preise\/"/g) || []).length, 3);
+  assert.match(home, /class="new-year-link" href="\/neujahr\/" data-new-year hidden/);
+  assert.equal((home.match(/href="\/preise\/"/g) || []).length, 2);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/wickisport.ch\/neujahr\/<\/loc>/);
   assert.match(read('sitemap.xml'), /<loc>https:\/\/wickisport.ch\/preise\/<\/loc>/);
   assert.match(read('coaching/index.html'), /<div class="price-sheet" id="preise">/);
 });
@@ -65,7 +66,7 @@ for (const route of ['coaching', 'preise']) test(route + ' shows all prices, min
   const read = path => readFileSync(resolve(project, path), 'utf8');
   const page = read(route + '/index.html');
   assert.match(page, /id="preise"/);
-  assert.match(page, /26\. Dezember 2026 bis und mit 10\. Januar 2027/);
+  assert.match(page, /26\. Dezember 2026 bis und mit 17\. Januar 2027/);
   assert.match(page, /ersten drei Monate/);
   assert.match(page, /ab dem vierten Monat wieder CHF 189\.–/);
   assert.match(page, /id="komplettcoaching">\s*<h2>Komplettcoaching<\/h2>/);
@@ -83,11 +84,11 @@ for (const route of ['coaching', 'preise']) test(route + ' shows all prices, min
     ...Array.from(row.matchAll(/Aktionspreis <\/span>CHF (.*?)<\/strong>/g), match => match[1])
   ]);
   assert.deepEqual(amounts, [
-    ['Trainingsplan', '99.–', '84.15'],
-    ['Ernährungsplan', '119.–', '101.15'],
-    ['Training &amp; Ernährung', '179.–', '152.15'],
+    ['Trainingsplan', '99.–', '84.–'],
+    ['Ernährungsplan', '119.–', '101.–'],
+    ['Training &amp; Ernährung', '179.–', '152.–'],
     ['Personal Training', '80.–', '68.–'],
-    ['Komplettcoaching', '189.–', '567.–', '160.65', '481.95']
+    ['Komplettcoaching', '189.–', '567.–', '160.–', '480.–']
   ]);
 });
 
@@ -199,4 +200,16 @@ test('Pancakes display ingredient groups, total recipe nutrition, and two recipe
   assert.ok(html.includes(recipe.detailImage.image));
   assert.match(read('rezepte/allgemeine-diaetrezepte/index.html'), /data-search="[^\"]*50 g Heidelbeeren[^\"]*"/);
   assert.ok(read('sitemap.xml').includes(`/rezepte/${slug}/`));
+});
+
+test('The campaign page shows the offer, all prices and the Instagram chat as first contact', () => {
+  const read = path => readFileSync(resolve(project, path), 'utf8');
+  const page = read('neujahr/index.html');
+  assert.match(page, /og-neujahr\.jpg/);
+  assert.equal([...page.matchAll(/<article class="price-row"/g)].length, 5);
+  assert.match(page, /bis und mit 17\. Januar 2027/);
+  assert.match(page, /data-ended hidden/);
+  const card = page.match(/<div class="contact-card">.*?<\/div>/s)[0];
+  assert.ok(card.indexOf('https://ig.me/m/wickisport') < card.indexOf('mailto:matthias@wickisport.ch'));
+  assert.match(read('index.html'), /og-wicki-sport\.jpg/);
 });

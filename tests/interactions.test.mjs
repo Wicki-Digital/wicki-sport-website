@@ -73,7 +73,7 @@ test('Swiss booking dates switch the announcement and all prices on open pages',
   now += next.delay;
   next.fn();
   assert.deepEqual(visible(), [true, false, true, false]);
-  now = Date.parse('2027-01-10T22:59:59.999Z');
+  now = Date.parse('2027-01-17T22:59:59.999Z');
   document.listeners.visibilitychange();
   assert.deepEqual(visible(), [true, false, true, false]);
   assert.equal(next.delay, 1);

@@ -54,6 +54,7 @@ const pages = [
     stylesheet: '/assets/trainingsplan/planner.css?v=20261223-1', module: '/assets/trainingsplan/planner.mjs?v=20261223-1'
   },
   { key: 'wissen', path: '/wissen/', title: 'Wissen zu Training, Ernährung & Regeneration | Wicki Sport', heading: 'VERSTEHEN,<br><em>WAS DU TUST.</em>', intro: 'Entdecke meine Themen und die weiterführenden Beiträge auf Instagram.', description: 'Themen rund um Muskelaufbau, Ernährung und Regeneration. Entdecke die Wissensbeiträge von Matthias Wicki auf Instagram.' },
+  { key: 'neujahr', path: '/neujahr/', title: 'Neujahrsaktion: 15 % auf dein Coaching | Wicki Sport', description: 'Starte 2027 mit Plan: Bis und mit 17. Januar 2027 erhältst du 15 % Rabatt auf Trainingsplan, Ernährungsplan, Personal Training und Komplettcoaching.', image: '/assets/og-neujahr.jpg', imageAlt: 'Matthias Wicki im Trainingsraum mit dem Text: Neujahrsaktion, 15 % Rabatt bis 17. Januar' },
   { key: 'impressum', path: '/impressum/', title: 'Impressum | Wicki Sport', heading: 'IMPRESSUM', description: 'Anbieterangaben und Kontakt zu Matthias Wicki, Wicki Sport, Bodenacker 24, 5619 Uezwil, Schweiz.' },
   { key: 'datenschutz', path: '/datenschutz/', title: 'Datenschutz | Wicki Sport', heading: 'DATENSCHUTZ', description: 'Informationen zur Bearbeitung von Personendaten auf wickisport.ch und Kontakt zum Verantwortlichen Matthias Wicki.' }
 ];
@@ -67,26 +68,28 @@ function categoryCards() {
   return `<div class="category-grid">${categories.map((c, i) => `<a class="category-card category-${c.slug}" href="/rezepte/${c.slug}/"><span class="category-index" aria-hidden="true">0${i + 1}</span><div><p class="eyebrow">${c.kicker}</p><h3>${c.name}</h3><p>${c.text}</p><span class="text-link">KATEGORIE ENTDECKEN ↗</span></div></a>`).join('')}</div>`;
 }
 function newYearOffer(page) {
-  const dates = '<time datetime="2026-12-26">26.12.2026</time> – <time datetime="2027-01-10">10.01.2027</time>';
+  const dates = '<time datetime="2026-12-26">26.12.2026</time> – <time datetime="2027-01-17">17.01.2027</time>';
   const label = '<span data-upcoming>Neujahrsaktion</span><span data-active hidden>Jetzt buchen</span>';
   if (page === 'start') {
-    return `<a class="new-year-link" href="/preise/" data-new-year hidden>
+    return `<a class="new-year-link" href="/neujahr/" data-new-year hidden>
       <strong>${label}</strong><span>15 % Rabatt auf alle fünf Angebote</span>
-      <span class="offer-dates">${dates} <span>Preise ansehen ↗</span></span>
+      <span class="offer-dates">${dates} <span>Zur Aktion ↗</span></span>
     </a>`;
   }
   return `<aside class="new-year-banner" data-new-year hidden aria-label="Neujahrsaktion">
     <div><p class="eyebrow">${label} <span class="offer-dates">${dates}</span></p>
       <h2>Mit 15 % Rabatt ins neue Jahr</h2>
-      <p>Buche vom 26. Dezember 2026 bis und mit 10. Januar 2027 und spare 15 % auf alle fünf Angebote. Beim Komplettcoaching gilt der Rabatt für die ersten drei Monate.</p>
+      <p>Buche vom 26. Dezember 2026 bis und mit 17. Januar 2027 und spare 15 % auf alle fünf Angebote. Die Aktionspreise sind auf ganze Franken abgerundet. Beim Komplettcoaching gilt der Rabatt für die ersten drei Monate.</p>
     </div>
 ${page === 'coaching' ? '    <a href="/preise/" class="text-link">ZUR PREISÜBERSICHT <span aria-hidden="true">↗</span></a>' : ''}
   </aside>`;
 }
+// Aktionspreise: 15 % Rabatt, auf ganze Franken abgerundet.
+const salePrice = francs => Math.floor(francs * 0.85);
 const formatPrice = cents => 'CHF ' + (cents % 100 ? (cents / 100).toFixed(2) : (cents / 100) + '.–');
-function offerPrice(francs) {
-  const regular = formatPrice(francs * 100);
-  const discounted = formatPrice(francs * 85);
+function offerPrice(francs, months = 1) {
+  const regular = formatPrice(francs * months * 100);
+  const discounted = formatPrice(salePrice(francs) * months * 100);
   return `<span class="price-amount"><strong data-regular>${regular}</strong><span data-active hidden><s><span class="visually-hidden">Regulär </span>${regular}</s> <strong><span class="visually-hidden">Aktionspreis </span>${discounted}</strong></span></span>`;
 }
 function priceSheet(compact) {
@@ -99,7 +102,7 @@ function priceSheet(compact) {
         <p>${escape(app)}</p>
       </div>` : '';
     const term = minimumMonths ? `
-      <div class="price-total">Gesamtpreis für die Mindestlaufzeit von ${minimumMonths}&nbsp;Monaten ${offerPrice(price * minimumMonths)}</div>
+      <div class="price-total">Gesamtpreis für die Mindestlaufzeit von ${minimumMonths}&nbsp;Monaten ${offerPrice(price, minimumMonths)}</div>
       <p class="renewal" data-active hidden>Wenn du weitermachst, zahlst du ab dem vierten Monat wieder ${formatPrice(price * 100)} pro Monat.</p>` : '';
     return `<article class="price-row"${offer.id ? ` id="${escape(offer.id)}"` : ''}>
       <h2>${escape(name)}</h2>
@@ -112,6 +115,10 @@ function priceSheet(compact) {
     ${rows.join('\n    ')}
   </div>`;
 }
+const instagramChat = 'https://ig.me/m/wickisport';
+function contactCard() {
+  return `<div class="contact-card"><p class="eyebrow">DIREKTER KONTAKT</p><a class="button" href="${instagramChat}" target="_blank" rel="noopener">AUF INSTAGRAM SCHREIBEN ↗</a><p class="muted contact-note">Der Chat mit @wickisport öffnet sich. Für den Erstkontakt reichen dein Ziel und ein Zeitfenster.</p><span class="contact-divider">ODER PER E-MAIL</span><a class="contact-email" href="mailto:matthias@wickisport.ch">matthias@wickisport.ch</a><p class="contact-privacy">Bitte sende per Instagram oder E-Mail keine Formbilder oder Gesundheitsdaten. <a href="/datenschutz/#kontakt">Datenschutz beim Kontakt</a></p></div>`;
+}
 function render(page, main, schema = null) {
   const links = navigation.map(([key, path, label]) => {
     const current = page.key === key && path.startsWith('/') ? ` aria-current="${page.path === path ? 'page' : 'true'}"` : '';
@@ -121,13 +128,15 @@ function render(page, main, schema = null) {
   const values = {
     TITLE: escape(page.title), DESCRIPTION: escape(page.description), URL: site + page.path,
     OG_TYPE: page.recipe ? 'article' : 'website',
-    IMAGE_URL: site + (page.image || '/assets/wicki-stage.jpeg'),
-    IMAGE_ALT: escape(page.imageAlt || 'Matthias Wicki bei einer Bodybuilding-Pose auf der Bühne'),
+    IMAGE_URL: site + (page.image || '/assets/og-wicki-sport.jpg'),
+    IMAGE_ALT: escape(page.imageAlt || 'Matthias Wicki lächelnd im Trainingsraum, daneben der Schriftzug Wicki Sport'),
     FRAME_SOURCE: page.key === 'trainingsplan' ? 'https://www.youtube-nocookie.com' : "'none'",
     PAGE_KEY: page.key, NAVIGATION: links.join(''), FOOTER_NAVIGATION: links.join(''),
     MAIN: main.replace('{{CATEGORY_CARDS}}', categoryCards())
       .replace('{{NEW_YEAR}}', newYearOffer(page.key))
-      .replace('{{PRICE_SHEET}}', () => priceSheet(page.key === 'preise'))
+      .replaceAll('{{CONTACT_CARD}}', contactCard())
+      .replaceAll('{{INSTAGRAM_CHAT}}', instagramChat)
+      .replace('{{PRICE_SHEET}}', () => priceSheet(['preise', 'neujahr'].includes(page.key)))
       .replace('{{APP_PRIVACY_LINK}}', loginLive ? '<a href="#kundenbereich">Coaching-App</a>' : '')
       .replace('{{APP_PRIVACY}}', loginLive ? `<h2 id="kundenbereich">Coaching-App</h2><p>Dein Kundenbereich ist von dieser Website getrennt. Die App verwendet technisch notwendige Cookies für den Zugang und den Schutz der Formulare. Wie die App mit deinem Konto, Trainingsdaten, freiwilligen Formbildern und Sicherungskopien umgeht, erklärt die <a href="${loginUrl}datenschutz/">Datenschutzerklärung der Coaching-App</a>.</p>` : '')
       .replace('{{KUNDENLOGIN_URL}}', loginUrl)
@@ -328,7 +337,7 @@ const generatedManifest = resolve(root, 'scripts/generated-files.json');
 const previous = existsSync(generatedManifest) ? JSON.parse(readFileSync(generatedManifest, 'utf8')) : [];
 for (const path of previous) {
   // Only remove tracked generator output, never source files or arbitrary paths.
-  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || path === 'trainingsplan/index.html' || path === 'kundenlogin/index.html' || /^(?:philosophie|ueber-mich|coaching|preise|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
+  required(typeof path === 'string' && !path.includes('..') && !path.startsWith('/') && (path === 'index.html' || path === 'sitemap.xml' || path === 'trainingsplan/index.html' || path === 'kundenlogin/index.html' || /^(?:philosophie|ueber-mich|coaching|preise|neujahr|wissen|rezepte|impressum|datenschutz)\/(?:[a-z0-9-]+\/)?index\.html$/.test(path)), 'Ungültiger Pfad im Ausgabeverzeichnis.');
   if (!output.has(path) && existsSync(resolve(root, path))) unlinkSync(resolve(root, path));
 }
 for (const [path, text] of output) {
