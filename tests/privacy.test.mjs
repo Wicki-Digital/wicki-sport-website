@@ -43,6 +43,6 @@ test('The menu trigger precedes its links in tab order and the initial contact i
     assert.match(header, /href="\/coaching\/#kontakt"/);
   }
   const home = read('index.html');
-  assert.match(home, /<section class="hero"><img class="hero-image" src="\/assets\/wicki-stage.jpeg"[^>]*fetchpriority="high"/);
+  assert.match(home, /<section class="hero"><img class="hero-image" src="\/assets\/wicki-about.webp"[^>]*fetchpriority="high"/);
   assert.ok(home.includes('href="/rezepte/snacks/"'));
 });
